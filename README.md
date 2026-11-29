@@ -1,25 +1,39 @@
-# Intern English
+# Intern English · Business English with *The Intern*
 
-A personal business-English trainer for your phone, based on scenes from *The Intern* (2015).
+A personal business-English trainer, built on the whole story of *The Intern* (2015).
+It covers **24 scenes in 4 acts**, following Ben from his video application to Jules's final decision.
+Each scene turns a movie moment into business English you'll actually use, in any industry: retail, hotels, banking, logistics, healthcare, food, and more.
 
-## What's inside
-- **8 scenes × 6 activities**: New Words · Business Expressions · Grammar Check · Listen & Shadow · Role-play · Writing Task
-- **Speaking**: role-play by voice (speech recognition) with scoring, plus shadowing with word-by-word feedback
-- **Reading/Writing**: emails, Slack messages, investor updates and incident reports, auto-checked for target phrases and grammar
-- **Email Doctor**: a grammar checker for the mistakes Korean speakers make most often (discuss about, send until Friday, informations, a/an, look forward to hear …)
-- **Mistake review**: every wrong answer goes to a spaced-repetition notebook (now → 1 day → 3 days → 7 days), plus a weekly mistake report
-- **Fun stuff**: XP, a level ladder (Intern → Founder), streaks, badges, combos, confetti, and a 60-second "Jules Standard Time" speed round
+## What's in each scene (7 activities)
+| Activity | Focus |
+|---|---|
+| New Words | 8 business words (192 total) |
+| Expressions | Learn 5, then **say them from memory** (120 total) |
+| Grammar Check | One key pattern + 4 quick fixes |
+| Listen & Shadow | Dictation + repeat 4 lines out loud |
+| Role-play | 4-turn spoken conversation with feedback |
+| Speak-up | 2 open questions, answer for 30+ seconds |
+| Writing | Email/message, auto-checked |
+
+Plus: Word & Expression Bank (search, listen, ★ star, study favorites), spaced-repetition mistake review,
+weekly report, Email Doctor grammar checker, 60-second speed round, daily plan, streaks, 12 levels and 15 badges.
+
+## Use the whole movie script (private)
+Open the **Script** tab and choose your own copy of the subtitle PDF (or paste the text).
+It's read **on your phone** and saved only in that browser. It is never uploaded, and it is **not** part of the GitHub repo.
+Then you can browse all lines, shadow real dialogue, do movie dictation, get a "line of the day",
+and practice the real lines from each scene.
+(The PDF reader is downloaded once from cdnjs the first time you import.)
 
 ## Put it on GitHub Pages
-1. Create a new repository on GitHub.
-2. Upload these 5 files to the repo root: `index.html`, `manifest.webmanifest`, `icon.svg`, `sw.js`, `README.md`.
-3. Go to **Settings → Pages**. Under **Source**, choose **Deploy from a branch**, then branch **main** and folder **/(root)**. Click **Save**.
-4. After about a minute, your app is live at `https://<your-username>.github.io/intern-english/`.
-5. On your phone, open that link and choose **Add to Home Screen** to use it like an app (it also works offline).
+1. Create a repository.
+2. Upload: `index.html`, `manifest.webmanifest`, `icon.svg`, `sw.js`, `README.md`.
+3. **Settings → Pages → Deploy from a branch → main → /(root) → Save.**
+4. Open `https://<your-username>.github.io/intern-english/` on your phone, then **Add to Home Screen**.
 
-> **About privacy:** free GitHub Pages requires a **public** repository, so anyone with the link could open the app. Your progress and answers are **never uploaded**. They're stored only in your phone's browser (localStorage). The page is set to `noindex` so search engines don't list it. Don't upload the original script PDFs to the repo.
+> Free GitHub Pages needs a **public** repo. Your progress and imported script stay only on your device.
 
 ## Tips
-- Use **Chrome on Android** or **Safari on iPhone** for the microphone. On the first use, allow mic access.
-- Move your progress to another device: **Me → Export backup**, then **Import** on the new device.
-- Want more scenes? All lessons are in the `window.UNITS = [...]` block near the top of the main `<script>` in `index.html`. Copy one scene object and edit it.
+- Mic: Chrome on Android / Safari on iPhone. Allow microphone access the first time.
+- Move progress between devices: **Me → Export backup → Import**.
+- Lessons live in the `window.SCENES` blocks near the top of `index.html`.
