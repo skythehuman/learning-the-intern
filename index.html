@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F7F8FC">
+<meta name="color-scheme" content="light only">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Intern English · Smart City & IT</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* 3 main colors: Ink (navy) · Teal · Coral — light mode only */
+:root{
+  --ink:#1D2B53; --teal:#12B5A5; --coral:#FF6B5B;
+  --ink-70:rgba(29,43,83,.7); --ink-50:rgba(29,43,83,.5); --ink-10:rgba(29,43,83,.08); --ink-05:rgba(29,43,83,.04);
+  --teal-10:rgba(18,181,165,.12); --coral-10:rgba(255,107,91,.12);
+  --bg:#F7F8FC; --card:#fff; --r:20px;
+  color-scheme: light;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased}
+#app{max-width:480px;margin:0 auto;padding:16px 16px 100px;min-height:100vh}
+h1{font-size:26px;margin:2px 0 0;letter-spacing:-.02em;line-height:1.15}
+h2{font-size:15px;margin:24px 4px 10px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-50)}
+small{display:block;color:var(--ink-50);font-size:12.5px;line-height:1.4}
+p{line-height:1.55;margin:8px 0}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-align:left}
+button:disabled{opacity:.45;cursor:not-allowed}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 16px}
+.top>div:first-child,.top>.back+div{flex:1}
+.hi{font-size:13px;color:var(--ink-50);font-weight:600}
+.back{font-size:30px;width:40px;height:40px;border-radius:12px;background:var(--card);box-shadow:0 1px 0 var(--ink-10);display:grid;place-items:center;text-align:center;line-height:1}
+.pills{display:flex;gap:6px}
+.pill{background:var(--card);border-radius:999px;padding:7px 12px;font-weight:700;font-size:14px;box-shadow:0 1px 0 var(--ink-10)}
+.lead{color:var(--ink-70);font-size:14.5px}
+.note{color:var(--ink-50);font-size:12.5px;margin-top:10px}
+.card{display:block;width:100%;background:var(--card);border-radius:var(--r);padding:16px;margin-bottom:10px;box-shadow:0 1px 2px var(--ink-10),0 8px 24px -12px var(--ink-10);transition:transform .12s}
+button.card:active{transform:scale(.98)}
+.em{font-size:26px;line-height:1}
+.em.big{font-size:34px}
+.go{margin-left:auto;font-size:26px;color:var(--ink-50)}
+.go.done{color:var(--teal);font-size:20px;font-weight:800}
+.hero{display:flex;gap:16px;align-items:center}
+.hero .lv{font-size:14px;margin-bottom:6px}
+.quote{font-size:12.5px;color:var(--ink-70);margin-top:10px;font-style:italic}
+.ring{width:96px;height:96px;flex:none}
+.rbg{fill:none;stroke:var(--ink-10);stroke-width:9}
+.rfg{fill:none;stroke:var(--teal);stroke-width:9;stroke-linecap:round;transform:rotate(-90deg);transform-origin:center;transition:stroke-dashoffset .8s}
+.rt{font-size:20px;font-weight:800;text-anchor:middle;fill:var(--ink)}
+.rs{font-size:9px;text-anchor:middle;fill:var(--ink-50)}
+.bar{height:8px;background:var(--ink-10);border-radius:99px;overflow:hidden;flex:1}
+.bar i{display:block;height:100%;background:var(--teal);border-radius:99px;transition:width .6s}
+.cta{display:flex;align-items:center;gap:14px}
+.cta b{display:block;font-size:15.5px}
+.cta.coral{background:var(--coral);color:#fff}.cta.coral small,.cta.coral .go{color:rgba(255,255,255,.85)}
+.cta.ink{background:var(--ink);color:#fff}.cta.ink small,.cta.ink .go{color:rgba(255,255,255,.7)}
+.scene,.act{display:flex;align-items:center;gap:14px}
+.scene b,.act b{display:block;font-size:16px;margin:2px 0}
+.dots{display:flex;gap:4px;margin-top:6px}
+.dots i{width:22px;height:5px;border-radius:9px;background:var(--ink-10)}
+.dots i.on{background:var(--teal)}
+.stars{margin-left:auto;color:var(--coral);font-size:15px;letter-spacing:1px;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{margin:0;min-height:118px;display:flex;flex-direction:column;gap:6px}
+.tile b{font-size:14.5px;line-height:1.25}
+.movie{background:var(--ink);color:#fff}
+.movie p{color:rgba(255,255,255,.88);font-size:14.5px}
+.movie .tip{color:rgba(255,255,255,.75);font-size:13.5px}
+.mtag{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--coral);display:flex;justify-content:space-between}
+.mtag span{color:rgba(255,255,255,.5);font-weight:600}
+.mtag.teal{color:var(--teal)}
+blockquote{margin:12px 0;padding:14px 14px 14px 52px;background:rgba(255,255,255,.08);border-radius:14px;font-size:17px;font-weight:700;position:relative;line-height:1.4}
+blockquote small{color:rgba(255,255,255,.6);font-weight:500;margin-top:4px}
+blockquote .spk{position:absolute;left:10px;top:12px;background:var(--coral);color:#fff}
+.spk{width:32px;height:32px;border-radius:50%;background:var(--teal-10);display:inline-grid;place-items:center;font-size:14px;margin-left:6px;vertical-align:middle;text-align:center}
+.world{border:2px solid var(--teal-10)}
+/* bottom nav */
+.bottom{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:4px;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:8px 8px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -1px 0 var(--ink-10);z-index:5}
+.nb{flex:1;max-width:110px;display:flex;flex-direction:column;align-items:center;font-size:11.5px;font-weight:700;color:var(--ink-50);padding:6px 0;border-radius:14px;position:relative}
+.nb span{font-size:21px;filter:grayscale(1);opacity:.6}
+.nb.on{color:var(--ink);background:var(--ink-05)}.nb.on span{filter:none;opacity:1}
+.dot{position:absolute;top:2px;right:22%;background:var(--coral);color:#fff;font-style:normal;font-size:10.5px;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:14px 18px;border-radius:16px;font-weight:800;font-size:15.5px;background:var(--ink-05);text-align:center}
+.btn.wide{width:100%;margin-top:10px}
+.btn.primary{background:var(--teal);color:#fff;box-shadow:0 4px 0 #0c8f83}
+.btn.primary:active{transform:translateY(3px);box-shadow:0 1px 0 #0c8f83}
+.btn.coralbtn{background:var(--coral);color:#fff;box-shadow:0 4px 0 #d9483a}
+.btn.ghost{background:var(--ink-05);color:var(--ink)}
+.btn.danger{background:var(--coral-10);color:var(--coral);margin-top:8px;width:100%}
+.btn.sm{padding:8px 12px;font-size:13.5px;border-radius:12px}
+.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.grow{flex:1}
+/* session */
+.sess{padding-bottom:30px}
+.stop{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.x{font-size:20px;width:36px;height:36px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center}
+.pbar{flex:1;height:12px;background:var(--ink-10);border-radius:99px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--teal);border-radius:99px;transition:width .4s}
+.combo{font-size:15px;color:var(--coral);min-width:40px;text-align:right}.combo.dim{color:var(--ink-50)}
+.stitle{font-size:13px;font-weight:700;color:var(--ink-50);margin-bottom:10px}
+.tag{display:inline-block;background:var(--coral-10);color:var(--coral);font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;text-transform:uppercase;letter-spacing:.04em}
+.label{font-size:13px;font-weight:800;color:var(--teal);margin:6px 4px 8px;text-transform:uppercase;letter-spacing:.05em}
+.q{font-size:19px;font-weight:700;line-height:1.4}
+.q .ko,.ko{color:var(--ink-50);font-weight:600;font-size:14px;margin-top:6px}
+.q.wrong{border-left:5px solid var(--coral)}
+.learn{text-align:center;padding:28px 18px}
+.learn .big{font-size:30px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.learn .big.sm{font-size:22px}
+.learn .ex{font-style:italic;color:var(--ink-70)}
+.opts{display:grid;gap:10px}
+.opt{background:var(--card);border-radius:16px;padding:15px 16px;font-weight:700;font-size:16px;box-shadow:0 0 0 2px var(--ink-10) inset;transition:.15s}
+.opt:active{transform:scale(.98)}
+.opt.right{box-shadow:0 0 0 2.5px var(--teal) inset;background:var(--teal-10)}
+.opt.wrong{box-shadow:0 0 0 2.5px var(--coral) inset;background:var(--coral-10);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+textarea{width:100%;border:2px solid var(--ink-10);border-radius:16px;padding:14px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);resize:vertical;outline:none;margin-top:6px}
+textarea:focus{border-color:var(--teal)}
+.build{min-height:90px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
+.ph{color:var(--ink-50);font-size:14px}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px}
+.tile-w{background:var(--card);padding:10px 13px;border-radius:12px;font-weight:700;box-shadow:0 0 0 2px var(--ink-10) inset,0 3px 0 var(--ink-10)}
+.tile-w.in{background:var(--teal-10);box-shadow:none}
+.tile-w.used{opacity:.25;pointer-events:none}
+.center{text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;padding:26px}
+.play{width:84px;height:84px;border-radius:50%;background:var(--teal);color:#fff;font-size:32px;display:grid;place-items:center;text-align:center;box-shadow:0 6px 0 #0c8f83}
+.mic-wrap{display:flex;flex-direction:column;align-items:center;gap:6px;margin:14px 0 4px}
+.mic{width:76px;height:76px;border-radius:50%;background:var(--coral);display:grid;place-items:center;font-size:30px;box-shadow:0 6px 0 #d9483a;text-align:center}
+.mic.live{animation:pulse 1s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,107,91,.55)}100%{box-shadow:0 0 0 22px rgba(255,107,91,0)}}
+.hint{background:var(--teal-10);border-radius:14px;padding:10px 12px;font-size:13.5px;font-weight:600;margin-top:4px}
+.chat{display:flex;flex-direction:column;gap:8px;margin-bottom:6px}
+.bub{display:flex;gap:8px;align-items:flex-end}
+.bub i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;font-style:normal;font-weight:800;display:grid;place-items:center}
+.bub p{margin:0;padding:12px 14px;border-radius:18px;font-size:15.5px;max-width:84%}
+.bub.npc p{background:var(--card);border-bottom-left-radius:6px;box-shadow:0 1px 2px var(--ink-10)}
+.bub.me{justify-content:flex-end}.bub.me p{background:var(--ink);color:#fff;border-bottom-right-radius:6px}
+.reqs{display:flex;flex-wrap:wrap;gap:6px}
+.req{font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:99px;background:var(--ink-05);color:var(--ink-50)}
+.req.on{background:var(--teal-10);color:var(--teal)}
+/* feedback */
+.fbk{margin-top:14px;border-radius:var(--r);padding:16px;animation:up .25s}
+.fbk.good{background:var(--teal-10)}.fbk.bad{background:var(--coral-10)}
+.fh{font-weight:800;font-size:18px}
+.good .fh{color:#0c8f83}.bad .fh{color:#d9483a}
+@keyframes up{from{transform:translateY(12px);opacity:0}}
+.score{font-size:40px;font-weight:800;line-height:1;margin:6px 0}
+.score small{display:inline;font-size:15px}
+.mw{line-height:1.9}
+.w-ok{color:#0c8f83;font-weight:700}.w-miss{color:var(--coral);font-weight:700;text-decoration:underline wavy}
+.checks{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.checks span{font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:99px;background:var(--coral-10);color:#d9483a}
+.checks span.on{background:#fff;color:#0c8f83}
+.gc{background:#fff;border-radius:14px;padding:6px 12px;margin:8px 0}
+.gc.ok{color:#0c8f83;font-weight:700;padding:12px}
+.gi{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--ink-10);font-size:14.5px}
+.gi:last-child{border:0}
+.gi .tag{flex:none;margin-top:2px;background:var(--ink-05);color:var(--ink-70)}
+s{color:var(--coral);text-decoration-thickness:2px}
+.model{background:#fff;border-radius:14px;padding:12px;margin:10px 0}
+.model summary{font-weight:800;cursor:pointer}
+pre{white-space:pre-wrap;font-family:inherit;font-size:14.5px;line-height:1.55;margin:8px 0}
+/* review */
+.hero2{display:flex;align-items:center;gap:16px}
+.hero2 .num{font-size:54px;font-weight:800;color:var(--coral);line-height:1}
+.pat{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--ink-10)}
+.pat:last-child{border:0}.pat>div{flex:1}
+.exs{margin-top:3px}
+.cnt{background:var(--coral-10);color:var(--coral);font-weight:800;font-size:13px;padding:3px 9px;border-radius:99px;margin-left:auto}
+.nb2 summary{display:flex;align-items:center;list-style:none;cursor:pointer;font-size:16px}
+.nb2 summary::-webkit-details-marker{display:none}
+.nrow{padding:12px 0;border-bottom:1px solid var(--ink-10);font-size:14.5px}
+.nrow:last-child{border:0}
+.nrow .yours{margin-top:4px;font-size:13.5px}
+.nrow .right{color:#0c8f83;font-weight:700;margin-top:4px}
+.chart{display:flex;gap:8px;height:110px;align-items:flex-end}
+.col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.col i{width:100%;background:var(--ink-10);border-radius:8px 8px 4px 4px;min-height:4px}
+.col i.hit{background:var(--teal)}
+.kpis{display:flex;text-align:center;margin-top:12px}
+.kpis>div{flex:1}.kpis b{font-size:24px}
+/* me */
+.ladder{display:flex;justify-content:space-between;padding:16px 10px}
+.rung{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;font-weight:700;color:var(--ink-50);text-align:center;flex:1}
+.rung i{width:14px;height:14px;border-radius:50%;background:var(--ink-10)}
+.rung.on{color:var(--ink)}.rung.on i{background:var(--teal)}
+.rung small{font-size:9.5px}
+.sk{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:14px;font-weight:600}
+.sk span{width:96px}.sk b{width:40px;text-align:right}
+.badges{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bd{background:var(--card);border-radius:16px;padding:12px;opacity:.45;filter:grayscale(1)}
+.bd.on{opacity:1;filter:none;box-shadow:0 0 0 2px var(--teal-10) inset}
+.bd span{font-size:24px}.bd b{display:block;font-size:13.5px;margin-top:4px}
+.set label{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;font-weight:700;border-bottom:1px solid var(--ink-10)}
+.set input[type=range]{flex:1;accent-color:var(--teal)}
+.set input[type=checkbox]{width:22px;height:22px;accent-color:var(--teal)}
+.set .btn{margin-top:10px}
+.set .row label{border:0;padding:14px 18px}
+/* summary */
+.sum{text-align:center;padding-top:40px}
+.clap{font-size:64px;animation:pop .5s}
+@keyframes pop{0%{transform:scale(.3) rotate(-20deg)}70%{transform:scale(1.15)}}
+.sum h1{font-size:40px;color:var(--coral);margin:10px 0}
+/* toast & confetti */
+.toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-80px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-size:14.5px;z-index:50;transition:transform .3s;max-width:90vw;box-shadow:0 10px 30px -10px rgba(29,43,83,.5)}
+.toast.show{transform:translate(-50%,0)}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:40}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// ===== Lesson content =====
+// Each scene: a short movie recap + one short line, then ORIGINAL dialogue set in a Smart-City / IT company.
+// keys / req: arrays of "groups"; a group is satisfied if ANY phrase in it appears in your answer.
+window.UNITS = [
+{
+  id: "u1", emoji: "🎥", title: "The Video Cover Letter", theme: "Self-introduction & elevator pitch",
+  movie: {
+    time: "4:00–5:30",
+    recap: "Ben, a 70-year-old retired executive, applies to an online fashion startup by recording a video cover letter. Instead of listing skills, he is honest and warm about why he wants to work again.",
+    line: "I love the idea of having a place I can go every day.",
+    ko: "매일 출근할 곳이 있다는 게 정말 좋아요.",
+    tip: "Ben opens with a personal reason, not a list of skills. The best pitches mix both."
+  },
+  world: "You're applying to CityLoop, a smart-city startup that builds mobility and IoT platforms for cities in Korea and the US.",
+  vocab: [
+    { w: "elevator pitch", ko: "짧은 핵심 자기소개", d: "a short, persuasive summary of who you are or what you offer", ex: "Keep your elevator pitch under 30 seconds." },
+    { w: "track record", ko: "실적, 경력", d: "your past achievements that show what you can do", ex: "She has a strong track record in data platforms." },
+    { w: "stakeholder", ko: "이해관계자", d: "a person or group affected by, or interested in, a project", ex: "City officials are key stakeholders in this project." },
+    { w: "urban mobility", ko: "도시 교통·이동성", d: "how people and goods move around a city", ex: "Our app improves urban mobility with real-time bus data." },
+    { w: "digital twin", ko: "디지털 트윈", d: "a virtual model of a real place or system that updates with live data", ex: "The digital twin shows traffic flow across the whole district." },
+    { w: "IoT sensor", ko: "사물인터넷 센서", d: "a connected device that collects data and sends it over the internet", ex: "Each streetlight has an IoT sensor that detects motion." },
+    { w: "deploy", ko: "배포하다, 설치하다", d: "to put a system or product into use", ex: "We deployed 2,000 sensors in six months." },
+    { w: "scalable", ko: "확장 가능한", d: "able to grow easily without breaking or costing too much", ex: "We need a scalable platform for multiple cities." }
+  ],
+  expr: [
+    { e: "I bring [X] years of experience in ...", ko: "저는 ~ 분야에서 X년의 경험이 있습니다", ex: "I bring twelve years of experience in IT infrastructure." },
+    { e: "What excites me most about ... is ...", ko: "~에서 가장 설레는 점은 ~입니다", ex: "What excites me most about smart cities is using data to help real people." },
+    { e: "I'm known for ...", ko: "저는 ~로 인정받습니다 (강점)", ex: "I'm known for turning messy data into clear decisions." },
+    { e: "I'd love the chance to contribute to ...", ko: "~에 기여할 기회를 얻고 싶습니다", ex: "I'd love the chance to contribute to your mobility platform." }
+  ],
+  grammar: {
+    title: "Present perfect for experience (for / since)",
+    ko: "경력·경험은 현재완료 + for(기간) / since(시작 시점)",
+    rule: "Use have/has + past participle for experience that continues until now. Use FOR + a period (for ten years) and SINCE + a starting point (since 2015).",
+    items: [
+      { t: "mcq", q: "I ___ in the IT industry for over ten years.", o: ["work", "have worked", "am working", "worked since"], a: 1, x: "Experience that continues until now → present perfect." },
+      { t: "mcq", q: "She has led the smart parking project ___ 2021.", o: ["for", "since", "from", "during"], a: 1, x: "2021 is a starting point → since." },
+      { t: "fix", w: "I am working here since three years.", a: ["I have been working here for three years.", "I have worked here for three years.", "I've been working here for three years.", "I've worked here for three years."], x: "Use the present perfect, and FOR with a period of time." },
+      { t: "order", a: "We have deployed sensors in five cities so far." }
+    ]
+  },
+  roleplay: {
+    partner: "Maya · Recruiter at CityLoop", avatar: "M",
+    turns: [
+      { npc: "Hi! Thanks for joining the call. So, tell me a little about yourself.", hint: "경력 연차 + 분야를 말해보세요 (I bring ...)", keys: [["experience", "years"], ["it", "data", "software", "platform", "infrastructure", "smart", "tech"]], model: "Sure. I bring over ten years of experience in IT, mostly building data platforms for public services." },
+      { npc: "Interesting. Why smart cities, and why now?", hint: "가장 설레는 점 (What excites me most ...)", keys: [["excites", "excited", "passionate", "love", "interested"], ["city", "cities", "citizens", "people", "data"]], model: "What excites me most about smart cities is using real-time data to make life easier for citizens." },
+      { npc: "Great. What would you bring to our team?", hint: "강점 + 기여 (I'm known for ... / I'd love the chance to ...)", keys: [["known for", "strength", "good at", "bring", "skilled"], ["contribute", "help", "team", "support"]], model: "I'm known for turning complex data into clear decisions, and I'd love the chance to contribute to your mobility platform." }
+    ]
+  },
+  writing: {
+    task: "Write a LinkedIn \"About\" summary (3–4 sentences) for a smart-city / IT role.",
+    ko: "스마트시티·IT 직무용 링크드인 자기소개를 3~4문장으로 써보세요.",
+    req: [["experience"], ["smart cit", "urban"], ["data", "platform", "iot"]],
+    min: 35,
+    model: "I bring over ten years of experience in IT, with a focus on data platforms for the public sector. What excites me most about smart cities is turning sensor data into services that citizens actually use. I'm known for connecting technical teams with city stakeholders. I'd love to help more cities become scalable, data-driven places to live."
+  }
+},
+{
+  id: "u2", emoji: "💼", title: "The Interview", theme: "Job interview & the STAR method",
+  movie: {
+    time: "9:30–11:10",
+    recap: "A young interviewer runs through the classic questions with Ben, including where he sees himself in ten years. Ben answers calmly, with a touch of humor, and gets the internship.",
+    line: "When I'm 80?",
+    ko: "제가 80살일 때요?",
+    tip: "Ben turns a standard question into a memorable moment. Humor works best after a solid answer."
+  },
+  world: "Final-round interview for a Product Manager role on CityLoop's smart-traffic team.",
+  vocab: [
+    { w: "competency", ko: "역량", d: "a skill or ability needed to do a job well", ex: "Communication is a core competency for this role." },
+    { w: "cross-functional", ko: "부서 간 협업의", d: "involving people from different teams or departments", ex: "I led a cross-functional team of designers and engineers." },
+    { w: "KPI", ko: "핵심성과지표", d: "key performance indicator; a number used to measure success", ex: "Our main KPI is average commute time." },
+    { w: "take the initiative", ko: "주도적으로 나서다", d: "to act first without waiting to be told", ex: "She took the initiative and fixed the bug over the weekend." },
+    { w: "adaptable", ko: "적응력 있는", d: "able to change easily when the situation changes", ex: "Startups need adaptable people." },
+    { w: "pilot project", ko: "시범 사업", d: "a small first version used to test an idea", ex: "The smart parking pilot project ran in two districts." },
+    { w: "long-term vision", ko: "장기 비전", d: "a clear idea of where you want to be far in the future", ex: "Our long-term vision is a carbon-neutral city." },
+    { w: "prioritize", ko: "우선순위를 정하다", d: "to decide which tasks are most important and do them first", ex: "We prioritize safety features over new design." }
+  ],
+  expr: [
+    { e: "In my previous role, I ...", ko: "이전 직무에서 저는 ~했습니다", ex: "In my previous role, I managed a team of five data engineers." },
+    { e: "One example that comes to mind is ...", ko: "떠오르는 예시 하나는 ~입니다", ex: "One example that comes to mind is our smart parking pilot." },
+    { e: "As a result, ...", ko: "그 결과, ~", ex: "As a result, average waiting time dropped by 30%." },
+    { e: "In ten years, I see myself ...-ing", ko: "10년 후 저는 ~하고 있을 것입니다", ex: "In ten years, I see myself leading a global smart-city product." }
+  ],
+  grammar: {
+    title: "Talking about the future (see myself + -ing / would like to)",
+    ko: "see myself 뒤에는 -ing, want/would like 뒤에는 to + 동사원형",
+    rule: "After \"see myself\", use -ing: I see myself leading a team. After \"would like\", \"want\", \"plan\", use to + base verb: I'd like to gain more AI experience.",
+    items: [
+      { t: "mcq", q: "In five years, I see myself ___ a product team.", o: ["lead", "to lead", "leading", "led"], a: 2, x: "see myself + -ing." },
+      { t: "mcq", q: "I'd like ___ more experience with AI.", o: ["gain", "to gain", "gaining", "gained"], a: 1, x: "would like + to + base verb." },
+      { t: "fix", w: "I want that I become a team leader.", a: ["I want to become a team leader."], x: "Korean speakers often translate \"~하기를 원하다\" with \"want that\". Use want + to + verb." },
+      { t: "order", a: "One example that comes to mind is our smart parking pilot." }
+    ]
+  },
+  roleplay: {
+    partner: "Daniel · Head of Product", avatar: "D",
+    turns: [
+      { npc: "Tell me about a time you took the initiative.", hint: "STAR: 상황 → 행동 → 결과 (In my previous role ... As a result ...)", keys: [["previous role", "i noticed", "i proposed", "i suggested", "i led", "i started", "initiative"], ["result", "reduced", "improved", "increased", "dropped", "saved"]], model: "In my previous role, I noticed bus data was arriving late, so I proposed a new pipeline. As a result, delays dropped by 40%." },
+      { npc: "How do you work with engineers and city officials at the same time?", hint: "공동 목표 + 쉬운 말로 설명 (KPI, prioritize)", keys: [["engineers", "both", "communicate", "cross-functional", "translate", "explain"], ["kpi", "goal", "prioritize", "priorities", "align", "shared"]], model: "I keep everyone aligned on one shared KPI, and I translate technical details into plain language for city officials." },
+      { npc: "Last one. Where do you see yourself in ten years?", hint: "In ten years, I see myself ...-ing", keys: [["see myself"], ["leading", "building", "managing", "working", "helping", "running"]], model: "In ten years, I see myself leading a smart-city product that's used in cities around the world." }
+    ]
+  },
+  writing: {
+    task: "Write a thank-you email after your interview (4–5 sentences).",
+    ko: "면접 후 감사 이메일을 4~5문장으로 써보세요.",
+    req: [["thank"], ["opportunity"], ["look forward"]],
+    min: 40,
+    model: "Dear Daniel,\n\nThank you for taking the time to meet with me today. I enjoyed learning about CityLoop's smart-traffic pilot and your long-term vision. Our conversation made me even more excited about the opportunity to join your cross-functional team. Please let me know if you need any further information. I look forward to hearing from you.\n\nBest regards,\nJin"
+  }
+},
+{
+  id: "u3", emoji: "🪑", title: "First Day as a Floater", theme: "Onboarding, asking for work & clarifying",
+  movie: {
+    time: "14:20–20:00",
+    recap: "On his first day, Ben learns he may not have a fixed team. His boss Jules is far too busy to give him anything to do, so he looks around for small ways to be useful.",
+    line: "Or you might just be a floater.",
+    ko: "아니면 그냥 소속 없이 일하게 될 수도 있어요.",
+    tip: "When nobody gives you work, a polite and specific offer of help gets you noticed."
+  },
+  world: "Your first week on CityLoop's platform team. Everyone is busy in the middle of a sprint.",
+  vocab: [
+    { w: "onboarding", ko: "신규 입사자 적응 과정", d: "the process of helping a new employee start work", ex: "Our onboarding takes two weeks." },
+    { w: "bandwidth", ko: "업무 여유(역량)", d: "(informal) the time or energy someone has for more work", ex: "I don't have the bandwidth for another project this week." },
+    { w: "stand-up", ko: "짧은 일일 회의", d: "a short daily team meeting to share progress and blockers", ex: "Let's discuss it at tomorrow's stand-up." },
+    { w: "sprint", ko: "스프린트(단기 개발 주기)", d: "a short, fixed period (often two weeks) to finish planned work", ex: "We'll ship the new map view by the end of this sprint." },
+    { w: "backlog", ko: "밀린 작업 목록", d: "a list of tasks waiting to be done", ex: "There are 40 tickets in the backlog." },
+    { w: "ping", ko: "(메시지로) 연락하다", d: "(informal) to send someone a quick message", ex: "Ping me on Slack if you get stuck." },
+    { w: "loop someone in", ko: "~를 논의에 포함시키다", d: "to include someone in a conversation or email", ex: "I'll loop you in on the email thread." },
+    { w: "heads-up", ko: "사전 알림", d: "a warning or notice in advance", ex: "Just a heads-up: the server will restart at noon." }
+  ],
+  expr: [
+    { e: "Is there anything I can take off your plate?", ko: "제가 덜어드릴 일이 있을까요?", ex: "You look swamped. Is there anything I can take off your plate?" },
+    { e: "Could you walk me through ...?", ko: "~를 차근차근 설명해주시겠어요?", ex: "Could you walk me through the deployment process?" },
+    { e: "Just to clarify, ...", ko: "확인차 말씀드리면, ~", ex: "Just to clarify, you need this by Thursday, right?" },
+    { e: "I'll loop you in.", ko: "논의에 포함시켜 드릴게요", ex: "I'm meeting the vendor tomorrow. I'll loop you in." }
+  ],
+  grammar: {
+    title: "Polite requests (Could you / Would you mind / Do you mind if)",
+    ko: "Could you + 동사원형 / Would you mind + -ing / Do you mind if I + 동사",
+    rule: "Could you + base verb (Could you send it?). Would you mind + -ing (Would you mind sending it?). Do you mind if I + verb (Do you mind if I join?). No \"to\" after could/can/would.",
+    items: [
+      { t: "mcq", q: "Would you mind ___ me the API docs?", o: ["send", "to send", "sending", "sent"], a: 2, x: "Would you mind + -ing." },
+      { t: "mcq", q: "___ if I join the stand-up tomorrow?", o: ["Do you mind", "Would you mind to", "Could you mind", "Are you mind"], a: 0, x: "Do you mind if I + verb." },
+      { t: "fix", w: "Could you please to explain me the backlog?", a: ["Could you please explain the backlog to me?"], x: "No \"to\" after could you. Explain + thing + TO + person." },
+      { t: "order", a: "Is there anything I can take off your plate?" }
+    ]
+  },
+  roleplay: {
+    partner: "Priya · Engineering Lead", avatar: "P",
+    turns: [
+      { npc: "Oh hey, you're the new hire! Sorry, it's a crazy sprint. What's up?", hint: "도울 일이 있는지 물어보기", keys: [["anything", "help", "take off your plate", "support"], ["can", "could", "may"]], model: "Hi Priya! I know you're busy. Is there anything I can take off your plate this week?" },
+      { npc: "Actually, yes. Could you look at the bug tickets in the backlog?", hint: "확인 질문 + 설명 요청 (Just to clarify ... / Could you walk me through ...)", keys: [["clarify", "walk me through", "which", "do you mean", "explain"], ["ticket", "tickets", "backlog", "bug", "bugs"]], model: "Sure. Just to clarify, do you mean the sensor bugs? Could you walk me through how you prioritize them?" },
+      { npc: "Start with the streetlight ones. Ping me if you get stuck.", hint: "마무리 + 공유 약속 (I'll loop you in / I'll ping you)", keys: [["ping", "update", "let you know", "loop you in"], ["will", "i'll"]], model: "Got it. I'll start with the streetlight tickets and loop you in when I have an update." }
+    ]
+  },
+  writing: {
+    task: "Write a Slack message introducing yourself to your new team (3–4 sentences).",
+    ko: "새 팀에 자기소개하는 슬랙 메시지를 3~4문장으로 써보세요.",
+    req: [["hi", "hello"], ["excited", "happy", "glad"], ["ping", "reach out", "let me know", "help"]],
+    min: 30,
+    model: "Hi team! I'm Jin, and I just joined the platform team as a data analyst. I'm really excited to work on our smart streetlight project. If you need an extra pair of hands, feel free to ping me anytime. Looking forward to working with you all!"
+  }
+},
+{
+  id: "u4", emoji: "🚀", title: "Growing Too Fast", theme: "Investor meetings & scaling problems",
+  movie: {
+    time: "23:40–25:15",
+    recap: "Jules's company has grown incredibly fast, but now there are shipping and programming problems. Her investors suggest bringing in an experienced outside CEO, and she has to decide whether to give up control.",
+    line: "We hit our five-year goal in nine months.",
+    ko: "5년 목표를 9개월 만에 달성했어요.",
+    tip: "A strong number is the best way to open any update to investors."
+  },
+  world: "CityLoop expanded from 2 to 12 cities this year. Now the platform has outages, and an investor wants answers.",
+  vocab: [
+    { w: "scale up", ko: "규모를 확대하다", d: "to grow a business or system to a larger size", ex: "We need to scale up before the Busan launch." },
+    { w: "growing pains", ko: "성장통", d: "problems a company has because it is growing quickly", ex: "These outages are growing pains, not a crisis." },
+    { w: "bottleneck", ko: "병목", d: "one part of a process that slows down everything else", ex: "The database is our biggest bottleneck." },
+    { w: "outage", ko: "서비스 중단", d: "a period when a system or service stops working", ex: "The outage lasted 40 minutes." },
+    { w: "latency", ko: "지연 시간", d: "the delay before data is transferred or a system responds", ex: "Latency doubles during rush hour." },
+    { w: "burn rate", ko: "자금 소진 속도", d: "how fast a startup spends its money", ex: "Our burn rate is $400K a month." },
+    { w: "runway", ko: "(남은) 운영 자금 기간", d: "how long a startup can operate before the money runs out", ex: "We have 18 months of runway." },
+    { w: "seasoned", ko: "노련한, 경험 많은", d: "having a lot of experience", ex: "They want a seasoned executive to run operations." }
+  ],
+  expr: [
+    { e: "To put it into perspective, ...", ko: "이해를 돕자면, ~", ex: "To put it into perspective, we now process a billion data points a day." },
+    { e: "The main bottleneck is ...", ko: "주요 병목은 ~입니다", ex: "The main bottleneck is our data pipeline." },
+    { e: "We're addressing this by ...-ing", ko: "~함으로써 이 문제를 해결하고 있습니다", ex: "We're addressing this by moving to a new cloud region." },
+    { e: "I hear your concern, but ...", ko: "우려는 충분히 이해하지만, ~", ex: "I hear your concern, but the numbers show we're on track." }
+  ],
+  grammar: {
+    title: "Past simple vs. present perfect",
+    ko: "끝난 시점(last year, in 2024) → 과거 / 현재까지(this year, so far) → 현재완료",
+    rule: "Finished time (last quarter, in 2024, nine months ago) → past simple: We hit our goal last quarter. Unfinished time or a result that matters now (this year, so far, ever) → present perfect: We have grown 300% this year.",
+    items: [
+      { t: "mcq", q: "We ___ our five-year goal last quarter.", o: ["have hit", "hit", "has hit", "hitting"], a: 1, x: "\"last quarter\" is finished time → past simple." },
+      { t: "mcq", q: "So far this year, we ___ three major outages.", o: ["had", "have had", "has", "were having"], a: 1, x: "\"so far this year\" is unfinished time → present perfect." },
+      { t: "fix", w: "We have launched in Boston in 2024.", a: ["We launched in Boston in 2024."], x: "A specific finished year (in 2024) needs the past simple." },
+      { t: "order", a: "The main bottleneck is our data pipeline." }
+    ]
+  },
+  roleplay: {
+    partner: "Robert · Lead Investor", avatar: "R",
+    turns: [
+      { npc: "Your growth is impressive. But I'm hearing about outages. What's going on?", hint: "성장 수치로 맥락 제시 (To put it into perspective ...)", keys: [["grown", "grew", "growth", "expanded", "scale", "cities"], ["outage", "outages", "problem", "issues", "bottleneck", "caused"]], model: "To put it into perspective, we've grown from 2 to 12 cities this year. That growth has caused a few outages." },
+      { npc: "What exactly is breaking?", hint: "The main bottleneck is ...", keys: [["bottleneck", "main problem", "main issue"], ["pipeline", "server", "database", "latency", "data", "cloud"]], model: "The main bottleneck is our data pipeline. Latency goes up sharply during rush hour." },
+      { npc: "Some of us think you need a seasoned CEO to run operations.", hint: "공감 + 반론 + 해결책 (I hear your concern, but ...)", keys: [["hear", "understand", "concern"], ["but", "however", "addressing", "plan", "hiring"]], model: "I hear your concern, but we're addressing this by hiring a senior operations lead and upgrading our cloud setup." }
+    ]
+  },
+  writing: {
+    task: "Write a short investor update email: one growth number and one problem with your plan (4–6 sentences).",
+    ko: "투자자 업데이트 이메일: 성장 수치 1개 + 문제 1개와 해결 계획 (4~6문장)",
+    req: [["grown", "grew", "increased", "up"], ["bottleneck", "problem", "issue"], ["addressing", "plan", "we will", "we're"]],
+    min: 45,
+    model: "Hi Robert,\n\nHere is our quick monthly update. We have grown from 2 to 12 partner cities this year, and monthly active users are up 280%. However, the main bottleneck is our data pipeline, which caused two short outages in October. We're addressing this by moving to a more scalable architecture and hiring a senior site reliability engineer. We expect latency to return to normal by mid-December.\n\nBest,\nJin"
+  }
+},
+{
+  id: "u5", emoji: "🧹", title: "The Messy Desk", theme: "Taking initiative & reporting your work",
+  movie: {
+    time: "26:50–28:20",
+    recap: "There's a desk in the office covered in clutter that nobody wants to touch. Ben quietly comes in early and cleans it up. The whole team notices, and it becomes the highlight of their week.",
+    line: "Ben came in at 7:00 this morning and did it.",
+    ko: "벤이 오늘 아침 7시에 출근해서 해냈어요.",
+    tip: "Small, visible wins build trust faster than big promises."
+  },
+  world: "Nobody has updated CityLoop's sensor inventory in two years. You fix it without being asked.",
+  vocab: [
+    { w: "proactive", ko: "주도적인, 선제적인", d: "acting before problems happen instead of waiting", ex: "We need proactive monitoring, not just alerts." },
+    { w: "go the extra mile", ko: "기대 이상으로 노력하다", d: "to do more than people expect", ex: "She always goes the extra mile for our clients." },
+    { w: "clutter", ko: "잡동사니, 어수선함", d: "a lot of unnecessary things in an untidy state", ex: "There's too much clutter on the dashboard." },
+    { w: "streamline", ko: "간소화하다, 효율화하다", d: "to make a process simpler and more efficient", ex: "We streamlined the approval process from five steps to two." },
+    { w: "legacy system", ko: "구형(레거시) 시스템", d: "an old computer system that is still in use", ex: "The city still runs a legacy system from 2009." },
+    { w: "documentation", ko: "문서화, 기술 문서", d: "written information that explains how something works", ex: "Please update the API documentation." },
+    { w: "inventory", ko: "자산·재고 목록", d: "a complete list of items or equipment", ex: "Our sensor inventory lists 14,000 devices." },
+    { w: "take ownership", ko: "책임지고 맡다", d: "to accept full responsibility for a task", ex: "I'll take ownership of the migration." }
+  ],
+  expr: [
+    { e: "I went ahead and ...", ko: "제가 먼저 ~해두었습니다", ex: "I went ahead and booked the meeting room." },
+    { e: "I took the liberty of ...-ing", ko: "제 판단으로 ~해두었습니다", ex: "I took the liberty of archiving the old files." },
+    { e: "Let me know if you'd like me to ...", ko: "원하시면 ~해드릴게요", ex: "Let me know if you'd like me to share the slides." },
+    { e: "I really appreciate you noticing.", ko: "알아봐 주셔서 정말 감사합니다", ex: "Thanks! I really appreciate you noticing." }
+  ],
+  grammar: {
+    title: "Telling a work story: past continuous + past simple",
+    ko: "배경 동작은 과거진행(was -ing), 짧은 사건은 과거(found)",
+    rule: "Use the past continuous for the longer background action and the past simple for the shorter event: While I was checking the sensors, I found 300 duplicates.",
+    items: [
+      { t: "mcq", q: "While I ___ the database, I found duplicate records.", o: ["cleaned", "was cleaning", "am cleaning", "have cleaned"], a: 1, x: "Background action → past continuous." },
+      { t: "mcq", q: "I took the liberty of ___ the old files.", o: ["archive", "to archive", "archiving", "archived"], a: 2, x: "\"of\" is a preposition → -ing." },
+      { t: "fix", w: "When I was check the list, I was finding many errors.", a: ["When I was checking the list, I found many errors.", "While I was checking the list, I found many errors."], x: "Background: was checking. Short event: found (past simple)." },
+      { t: "order", a: "I went ahead and updated the sensor inventory." }
+    ]
+  },
+  roleplay: {
+    partner: "Lena · Head of Operations", avatar: "L",
+    turns: [
+      { npc: "Wait, who updated the sensor inventory? It's finally clean!", hint: "제가 했다고 말하기 (I went ahead and ...)", keys: [["went ahead", "took the liberty", "i did", "i updated", "i cleaned", "that was me", "it was me"], ["inventory", "sensor", "list", "records", "this morning"]], model: "That was me. I went ahead and updated the sensor inventory this morning." },
+      { npc: "Wow. How did you find all those errors?", hint: "While I was ..., I found/noticed ...", keys: [["while i was", "when i was"], ["found", "noticed", "saw", "discovered"]], model: "While I was checking the legacy system, I noticed about 300 duplicate records." },
+      { npc: "Honestly, this is the best thing that's happened around here all week.", hint: "감사 + 추가 제안 (I really appreciate ... / Let me know if ...)", keys: [["appreciate", "thank", "thanks"], ["let me know", "would you like", "i can", "happy to"]], model: "I really appreciate you noticing! Let me know if you'd like me to streamline the documentation too." }
+    ]
+  },
+  writing: {
+    task: "Write a status update to your manager about a task you did on your own (3–5 sentences).",
+    ko: "스스로 처리한 업무를 매니저에게 보고하는 메시지 (3~5문장)",
+    req: [["went ahead", "took the liberty", "i updated", "i cleaned"], ["while i was", "when i was"], ["let me know"]],
+    min: 35,
+    model: "Hi Lena,\n\nI went ahead and cleaned up the sensor inventory this morning. While I was checking the legacy system, I found about 300 duplicate records and removed them. The updated list is now in our shared drive. Let me know if you'd like me to document the process for the team.\n\nThanks,\nJin"
+  }
+},
+{
+  id: "u6", emoji: "📊", title: "Reading the Data", theme: "Presenting data & describing trends",
+  movie: {
+    time: "1:03:00–1:04:00",
+    recap: "Jules watches a real customer move through the website, step by step, to see where people give up. Later, Becky and Ben show her which marketing channels the company is under-investing in.",
+    line: "Okay, let's see what she does at checkout.",
+    ko: "좋아요, 결제 단계에서 어떻게 하는지 보죠.",
+    tip: "A good data story follows one real user through the funnel."
+  },
+  world: "CityLoop's smart parking app: lots of drivers quit at the payment step. You're presenting the dashboard to the COO.",
+  vocab: [
+    { w: "dashboard", ko: "대시보드", d: "a screen that shows key data and charts in one place", ex: "The traffic dashboard updates every five seconds." },
+    { w: "funnel", ko: "퍼널(단계별 전환 경로)", d: "the steps users go through before they complete an action", ex: "Most users leave the funnel at the sign-up step." },
+    { w: "conversion rate", ko: "전환율", d: "the percentage of users who complete a goal", ex: "Our conversion rate rose to 45%." },
+    { w: "drop-off", ko: "이탈", d: "the point where users stop and leave a process", ex: "Drop-off is highest at the payment page." },
+    { w: "peak hours", ko: "혼잡 시간대", d: "the busiest times of the day", ex: "Parking demand doubles during peak hours." },
+    { w: "correlation", ko: "상관관계", d: "a connection between two things that change together", ex: "There's a strong correlation between rain and bus delays." },
+    { w: "A/B test", ko: "A/B 테스트", d: "an experiment comparing two versions to see which works better", ex: "Let's run an A/B test on the new button." },
+    { w: "insight", ko: "인사이트, 통찰", d: "a clear, useful understanding of a situation", ex: "The data gave us one key insight: users hate long forms." }
+  ],
+  expr: [
+    { e: "As you can see on this chart, ...", ko: "이 차트에서 보시다시피, ~", ex: "As you can see on this chart, usage peaks at 8 a.m." },
+    { e: "What stands out is ...", ko: "눈에 띄는 점은 ~입니다", ex: "What stands out is the drop-off at the payment step." },
+    { e: "This suggests that ...", ko: "이는 ~임을 시사합니다", ex: "This suggests that the page is too slow on mobile." },
+    { e: "I'd recommend that we ...", ko: "~할 것을 제안드립니다", ex: "I'd recommend that we simplify the sign-up form." }
+  ],
+  grammar: {
+    title: "Describing trends (rise sharply, by vs. to)",
+    ko: "변화량은 by, 도달 수치는 to, 구간은 from ~ to",
+    rule: "Verb + adverb: rose sharply, dropped slightly. Prepositions: increased BY 20% (the amount of change), rose TO 45% (the final level), FROM 30% TO 45% (start → end). Trend verbs are usually active: Users increased (not \"were increased\").",
+    items: [
+      { t: "mcq", q: "Conversion rose ___ 30% ___ 45%.", o: ["from … to", "by … to", "at … in", "from … by"], a: 0, x: "start → end = from … to." },
+      { t: "mcq", q: "Drop-off at payment increased ___ 18 percentage points.", o: ["to", "by", "at", "of"], a: 1, x: "The amount of change → by." },
+      { t: "fix", w: "The users are increased sharply in peak hours.", a: ["The number of users increased sharply during peak hours.", "Users increased sharply during peak hours.", "The number of users increased sharply in peak hours.", "Users increased sharply in peak hours."], x: "\"increase\" is active here, not passive. \"The number of users\" sounds most natural." },
+      { t: "order", a: "What stands out is the drop-off at the payment step." }
+    ]
+  },
+  roleplay: {
+    partner: "Sam · COO", avatar: "S",
+    turns: [
+      { npc: "Okay, walk me through the dashboard.", hint: "As you can see on this chart, ...", keys: [["as you can see", "chart", "dashboard", "here we can see"], ["conversion", "users", "drivers", "rate", "funnel", "drop"]], model: "Sure. As you can see on this chart, 60% of drivers leave the funnel at the payment step." },
+      { npc: "Hmm. Why do you think that is?", hint: "What stands out is ... This suggests that ...", keys: [["suggests", "because", "probably", "seems", "stands out"], ["payment", "login", "slow", "steps", "form", "peak"]], model: "What stands out is that drop-off is highest during peak hours. This suggests that the payment page is too slow on mobile." },
+      { npc: "So what should we do?", hint: "I'd recommend that we ...", keys: [["recommend", "suggest", "propose", "should"], ["test", "a/b", "simplify", "faster", "one-click", "fix"]], model: "I'd recommend that we run an A/B test with a one-click payment option." }
+    ]
+  },
+  writing: {
+    task: "Describe this data in 3–5 sentences: Conversion Jan 32% → Mar 45%. Payment drop-off +18 points at peak hours.",
+    ko: "다음 데이터를 3~5문장으로 설명하세요: 전환율 1월 32% → 3월 45%, 혼잡 시간 결제 이탈 18%p 증가",
+    req: [["increased", "rose", "went up", "grew"], ["from"], ["by"], ["suggests", "indicates", "shows", "means"]],
+    min: 35,
+    model: "Conversion increased from 32% in January to 45% in March. However, drop-off at the payment step rose by 18 percentage points during peak hours. This suggests that our payment page struggles under heavy traffic. I'd recommend that we run an A/B test with a simpler checkout."
+  }
+},
+{
+  id: "u7", emoji: "☎️", title: "Customer on the Line", theme: "Handling complaints calmly",
+  movie: {
+    time: "21:00–22:30, 28:27",
+    recap: "Jules personally calls customers to make sure their orders were right, and the team handles unhappy callers every day. When someone needs help, Ben stays calm and offers something practical.",
+    line: "Let me see what I can do.",
+    ko: "제가 한번 볼게요.",
+    tip: "Six calm words that make any upset person feel heard."
+  },
+  world: "A partner city's Transport Department calls: 400 smart traffic lights stopped sending data this morning.",
+  vocab: [
+    { w: "escalate", ko: "상부에 보고하다, 격상하다", d: "to pass a problem to a higher level of authority", ex: "I've escalated the issue to our engineering lead." },
+    { w: "root cause", ko: "근본 원인", d: "the main reason a problem happened", ex: "We're still investigating the root cause." },
+    { w: "workaround", ko: "임시 해결책", d: "a temporary way to avoid a problem until it's fixed", ex: "As a workaround, please use the web dashboard." },
+    { w: "SLA", ko: "서비스 수준 협약", d: "service level agreement; a contract that promises a level of service", ex: "Our SLA guarantees 99.9% uptime." },
+    { w: "resolve", ko: "해결하다", d: "to find a solution to a problem", ex: "The issue was resolved in two hours." },
+    { w: "follow up", ko: "후속 조치하다", d: "to contact someone again to continue or check on something", ex: "I'll follow up with an email this afternoon." },
+    { w: "inconvenience", ko: "불편", d: "trouble or difficulty caused to someone", ex: "We apologize for any inconvenience." },
+    { w: "firmware update", ko: "펌웨어 업데이트", d: "new software sent to a device to control how it works", ex: "A bad firmware update caused the outage." }
+  ],
+  expr: [
+    { e: "I completely understand your frustration.", ko: "답답하신 마음 충분히 이해합니다", ex: "I completely understand your frustration. Let's fix this together." },
+    { e: "Let me look into this right away.", ko: "바로 확인해 보겠습니다", ex: "Thanks for reporting it. Let me look into this right away." },
+    { e: "In the meantime, ...", ko: "그동안에는 ~", ex: "In the meantime, we've switched to a backup server." },
+    { e: "I'll get back to you by ...", ko: "~까지 다시 연락드리겠습니다", ex: "I'll get back to you by 3 p.m. with an update." }
+  ],
+  grammar: {
+    title: "Deadlines: by vs. until",
+    ko: "by = 그때까지 (완료 기한) / until = 그때까지 계속",
+    rule: "BY = a deadline; the action happens at or before that time: I'll send it by 3 p.m. UNTIL = a situation continues up to that time: The system will be down until 3 p.m.",
+    items: [
+      { t: "mcq", q: "I'll get back to you ___ 5 p.m. today.", o: ["until", "by", "till", "on"], a: 1, x: "Deadline for an action → by." },
+      { t: "mcq", q: "The workaround will stay in place ___ the patch is ready.", o: ["by", "until", "since", "for"], a: 1, x: "A situation continuing → until." },
+      { t: "fix", w: "I will send you the report until Friday.", a: ["I will send you the report by Friday.", "I'll send you the report by Friday."], x: "Korean \"~까지\" can mean both. For deadlines, use BY." },
+      { t: "order", a: "In the meantime, we have switched to a backup server." }
+    ]
+  },
+  roleplay: {
+    partner: "Ms. Carter · City Transport Manager", avatar: "C",
+    turns: [
+      { npc: "This is unacceptable! Our traffic lights stopped reporting data at 6 a.m.!", hint: "공감 + 사과 (I completely understand ...)", keys: [["understand", "sorry", "apologize"], ["frustration", "inconvenience", "problem", "situation"]], model: "I completely understand your frustration, and I'm sorry for the inconvenience." },
+      { npc: "So what are you going to do about it?", hint: "즉시 확인 + 에스컬레이션 (Let me look into ...)", keys: [["look into", "checking", "investigating", "escalate", "escalated"], ["right away", "now", "immediately", "team", "engineers"]], model: "Let me look into this right away. I've already escalated it to our engineering team." },
+      { npc: "I need an update soon. People are stuck in traffic!", hint: "임시 조치 + 회신 기한 (In the meantime ... / I'll get back to you by ...)", keys: [["meantime", "for now", "temporarily", "workaround", "backup"], ["by", "within"]], model: "In the meantime, we've switched the lights to a safe default mode. I'll get back to you by 10 a.m. with the root cause." }
+    ]
+  },
+  writing: {
+    task: "Write a follow-up email to the city after the incident (5–6 sentences).",
+    ko: "장애 이후 시청에 보내는 후속 이메일 (5~6문장)",
+    req: [["apolog", "sorry"], ["root cause", "caused", "cause"], ["meantime", "restored", "fixed"], ["prevent", "again"]],
+    min: 50,
+    model: "Dear Ms. Carter,\n\nI sincerely apologize for this morning's outage. Our team found that the root cause was a faulty firmware update sent to 400 traffic lights. In the meantime, we switched the lights to a safe default mode, and all devices were fully restored by 9:40 a.m. We have also added an extra test step to prevent this from happening again. I'll send you a full incident report by Friday.\n\nBest regards,\nJin"
+  }
+},
+{
+  id: "u8", emoji: "📧", title: "The Email Disaster", theme: "Owning a mistake & incident reports",
+  movie: {
+    time: "1:08:00–1:14:00",
+    recap: "Jules accidentally sends an angry private email to the wrong person. Ben and three young coworkers plan a comic \"mission\" to sneak in and delete it before it's read. It's hilarious, and exactly what NOT to do at work.",
+    line: "We go in, we delete, we disappear.",
+    ko: "들어가서, 삭제하고, 사라진다.",
+    tip: "In the movie it's comedy. In real business, you own the mistake and fix it in the open."
+  },
+  world: "You accidentally emailed a file with residents' personal data to the wrong vendor. Time to handle it professionally.",
+  vocab: [
+    { w: "data breach", ko: "데이터 유출", d: "an incident where private data is seen or taken without permission", ex: "Any data breach must be reported within 72 hours." },
+    { w: "recipient", ko: "수신인", d: "the person who receives something, such as an email", ex: "Double-check the recipient before you hit send." },
+    { w: "disclose", ko: "공개하다, 알리다", d: "to make information known officially", ex: "We disclosed the incident to the city right away." },
+    { w: "compliance", ko: "규정 준수", d: "following laws, rules and standards", ex: "Our compliance team reviews every data request." },
+    { w: "personal information", ko: "개인정보", d: "data that can identify a specific person", ex: "Never share personal information over unencrypted email." },
+    { w: "mitigate", ko: "완화하다", d: "to make something bad less serious", ex: "We acted fast to mitigate the risk." },
+    { w: "incident report", ko: "사고 보고서", d: "a written record of what went wrong and what was done", ex: "Please submit the incident report by Monday." },
+    { w: "accountability", ko: "책임(감)", d: "being responsible for your actions and their results", ex: "Good leaders show accountability when things go wrong." }
+  ],
+  expr: [
+    { e: "I owe you an apology.", ko: "사과드려야 할 일이 있습니다", ex: "I owe you an apology. I sent the wrong file this morning." },
+    { e: "I take full responsibility for ...", ko: "~에 대해 전적으로 책임지겠습니다", ex: "I take full responsibility for the delay." },
+    { e: "Here's what we've done so far: ...", ko: "지금까지 조치한 내용은 다음과 같습니다", ex: "Here's what we've done so far: we contacted the vendor and reset all passwords." },
+    { e: "To prevent this from happening again, ...", ko: "재발 방지를 위해, ~", ex: "To prevent this from happening again, we'll add a review step." }
+  ],
+  grammar: {
+    title: "Regrets: should have + p.p. / third conditional",
+    ko: "후회: should have + 과거분사 / 과거 가정: If I had p.p., I would(n't) have p.p.",
+    rule: "Past regret: I should have double-checked. Imagined past: If I had double-checked, I wouldn't have sent it. Never use \"would\" in the if-part.",
+    items: [
+      { t: "mcq", q: "I should have ___ the recipient list.", o: ["check", "checked", "checking", "to check"], a: 1, x: "should have + past participle." },
+      { t: "mcq", q: "If I ___ the file, this wouldn't have happened.", o: ["encrypted", "had encrypted", "have encrypted", "would encrypt"], a: 1, x: "Third conditional: If + had + past participle." },
+      { t: "fix", w: "If I would have checked, I didn't send it.", a: ["If I had checked, I wouldn't have sent it.", "If I had checked, I would not have sent it."], x: "if-part: had + p.p. / result: would(n't) have + p.p." },
+      { t: "order", a: "I take full responsibility for this mistake." }
+    ]
+  },
+  roleplay: {
+    partner: "Alex · Director of Compliance", avatar: "A",
+    turns: [
+      { npc: "I just heard the vendor received a file with personal data. What happened?", hint: "사과 + 책임 인정 (I owe you an apology ... I take full responsibility)", keys: [["apology", "apologize", "sorry"], ["responsibility", "my mistake", "my fault", "i sent"]], model: "I owe you an apology. I sent the file to the wrong recipient, and I take full responsibility." },
+      { npc: "Okay. What have you done so far?", hint: "Here's what we've done so far: ...", keys: [["so far", "already", "contacted", "called", "asked"], ["vendor", "recipient", "delete", "deleted", "confirm"]], model: "Here's what we've done so far: I contacted the vendor, and they confirmed in writing that they deleted the file." },
+      { npc: "And how do we make sure this never happens again?", hint: "To prevent this from happening again, ...", keys: [["prevent", "never", "again", "from now on"], ["encrypt", "double-check", "review", "approval", "checklist"]], model: "To prevent this from happening again, we'll encrypt all files with personal data and add a second approval step." }
+    ]
+  },
+  writing: {
+    task: "Write a short incident report (5–6 sentences): what happened, impact, actions taken, prevention.",
+    ko: "사고 보고서 (5~6문장): 무슨 일이 있었는지, 영향, 조치, 재발 방지",
+    req: [["responsibility", "apolog"], ["so far", "have done", "contacted", "confirmed"], ["prevent", "again"]],
+    min: 50,
+    model: "Summary: On November 12, I accidentally emailed a file with 1,200 residents' contact details to the wrong vendor. I take full responsibility for this mistake. Here's what we've done so far: the vendor confirmed in writing that the file was deleted within one hour, and we notified our compliance team. To prevent this from happening again, all files with personal information will now be encrypted. We will also add a second approval step for external emails."
+  }
+}
+];
+
+</script>
+<script>
+/* ===== Intern English — app engine ===== */
+(() => {
+"use strict";
+const U = window.UNITS;
+const $ = (s, el = document) => el.querySelector(s);
+const app = $("#app");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = (a, n) => shuffle(a).slice(0, n);
+const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+const DAY = 864e5;
+
+/* ---------- storage ---------- */
+const KEY = "intern-english-v1";
+const fresh = () => ({ xp: 0, streak: 0, lastDay: null, days: {}, done: {}, mistakes: {}, log: [], gHits: {}, best: { speed: 0 }, badges: {}, cleared: 0, lastReport: null, settings: { rate: 0.95, ko: true, sound: true }, created: Date.now() });
+let S;
+try { S = Object.assign(fresh(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { S = fresh(); }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+/* ---------- levels & badges ---------- */
+const LEVELS = [[0, "Intern"], [120, "Floater"], [300, "Assistant"], [600, "Analyst"], [1000, "Team Lead"], [1600, "Director"], [2400, "VP"], [3500, "Founder"]];
+const levelOf = xp => { let i = 0; LEVELS.forEach((l, k) => { if (xp >= l[0]) i = k; }); const next = LEVELS[i + 1]; return { i, name: LEVELS[i][1], cur: LEVELS[i][0], next: next ? next[0] : null }; };
+const BADGES = {
+  first: ["🎬", "First Take", "Finish your first activity"],
+  early: ["☕", "7:15 Club", "Study before 8 a.m., like Ben"],
+  streak3: ["🔥", "On a Roll", "3-day streak"],
+  streak7: ["🏆", "Rain or Shine", "7-day streak"],
+  scene: ["⭐", "Scene Complete", "Finish all 6 activities in one scene"],
+  speaker: ["🎙️", "Smooth Talker", "Score 90+ on a speaking task"],
+  writer: ["✍️", "Clean Copy", "Write a task with zero grammar flags"],
+  crusher: ["🧯", "Mistake Crusher", "Master 15 mistakes in review"],
+  speed: ["⚡", "Jules Standard Time", "15+ correct in a speed round"],
+  combo: ["💥", "Combo x7", "Get 7 right in a row"]
+};
+const GOAL = 60; // daily XP goal
+
+/* ---------- sound / fx ---------- */
+let actx;
+function beep(ok) {
+  if (!S.settings.sound) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const notes = ok ? [660, 880] : [220, 170];
+    notes.forEach((f, i) => {
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = ok ? "sine" : "triangle"; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, actx.currentTime + i * 0.09);
+      g.gain.exponentialRampToValueAtTime(0.18, actx.currentTime + i * 0.09 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + i * 0.09 + 0.16);
+      o.connect(g).connect(actx.destination); o.start(actx.currentTime + i * 0.09); o.stop(actx.currentTime + i * 0.09 + 0.2);
+    });
+  } catch (e) {}
+  if (navigator.vibrate && !ok) navigator.vibrate(40);
+}
+function confetti() {
+  const c = document.createElement("canvas"); c.className = "confetti"; document.body.appendChild(c);
+  const x = c.getContext("2d"); c.width = innerWidth; c.height = innerHeight;
+  const cols = ["#1D2B53", "#12B5A5", "#FF6B5B"];
+  const P = Array.from({ length: 90 }, () => ({ x: c.width / 2, y: c.height / 3, vx: (Math.random() - 0.5) * 12, vy: Math.random() * -12 - 2, r: Math.random() * 6 + 3, c: cols[Math.floor(Math.random() * 3)], a: Math.random() * 6 }));
+  let t = 0;
+  (function f() { x.clearRect(0, 0, c.width, c.height); P.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += 0.35; p.a += 0.2; x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.c; x.fillRect(-p.r, -p.r / 2, p.r * 2, p.r); x.restore(); }); if (++t < 110) requestAnimationFrame(f); else c.remove(); })();
+}
+function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.innerHTML = msg; document.body.appendChild(t); setTimeout(() => t.classList.add("show"), 10); setTimeout(() => { t.classList.remove("show"); setTimeout(() => t.remove(), 300); }, 2600); }
+
+/* ---------- XP, streak, badges ---------- */
+function touchDay() {
+  const d = today();
+  if (S.lastDay !== d) {
+    const y = new Date(Date.now() - DAY); const yd = y.getFullYear() + "-" + String(y.getMonth() + 1).padStart(2, "0") + "-" + String(y.getDate()).padStart(2, "0");
+    S.streak = S.lastDay === yd ? S.streak + 1 : 1; S.lastDay = d;
+    if (S.streak >= 3) award("streak3"); if (S.streak >= 7) award("streak7");
+  }
+  if (new Date().getHours() < 8) award("early");
+}
+function addXP(n) {
+  const before = levelOf(S.xp).i; touchDay();
+  S.xp += n; S.days[today()] = (S.days[today()] || 0) + n;
+  const after = levelOf(S.xp);
+  if (after.i > before) { setTimeout(() => { confetti(); toast("🎉 Promoted to <b>" + after.name + "</b>!"); }, 400); }
+  save();
+}
+function award(id) { if (S.badges[id]) return; S.badges[id] = Date.now(); save(); setTimeout(() => toast(BADGES[id][0] + " Badge unlocked: <b>" + BADGES[id][1] + "</b>"), 900); }
+
+/* ---------- logging & spaced review (Leitner) ---------- */
+const INTERVAL = [0, 0, 1, 3, 7, 14]; // days per box; box 1 = due right away
+const KIND_LABEL = { vocab: "Words", expr: "Expressions", grammar: "Grammar", listen: "Listening", speak: "Speaking", rp: "Role-play", write: "Writing" };
+function record(card, ok, your) {
+  S.log.push({ t: Date.now(), id: card.id, k: card.kind, ok });
+  if (S.log.length > 3000) S.log = S.log.slice(-3000);
+  const m = S.mistakes[card.id];
+  if (!ok) {
+    S.mistakes[card.id] = { id: card.id, k: card.kind, u: card.u, box: 1, due: Date.now(), n: (m ? m.n : 0) + 1, your: your || "", last: Date.now() };
+  } else if (m && card.review) {
+    m.box++; m.last = Date.now();
+    if (m.box > 4) { delete S.mistakes[card.id]; S.cleared++; if (S.cleared >= 15) award("crusher"); }
+    else m.due = Date.now() + INTERVAL[m.box] * DAY - 36e5; // a little early is fine
+  }
+  save();
+}
+const dueList = () => Object.values(S.mistakes).filter(m => m.due <= Date.now() && CARDS[m.id]);
+
+/* ---------- grammar checker (rule based, tuned for Korean speakers) ---------- */
+const SUBJ_MODAL = /^(does|did|will|can|could|would|should|might|must|may|to|let|make|help)$/i;
+const RULES = [
+  { id: "discuss-about", cat: "Verb + preposition", re: /\b(discuss(?:ed|es|ing)?)\s+about\b/gi, msg: "\"discuss\" takes a direct object. No \"about\".", fix: m => m[1] },
+  { id: "explain-about", cat: "Verb + preposition", re: /\b(explain(?:ed|s|ing)?|mention(?:ed|s|ing)?|emphasi[sz]e[sd]?)\s+(about|on)\b/gi, msg: "No preposition needed: \"explain the issue\", \"mention the deadline\".", fix: m => m[1] },
+  { id: "explain-me", cat: "Verb pattern", re: /\b(explain(?:ed|s|ing)?)\s+(me|us|him|her|them)\b/gi, msg: "Say \"explain (it) to me\", not \"explain me\"." },
+  { id: "contact-to", cat: "Verb + preposition", re: /\b(contact(?:ed|ing|s)?)\s+(to|with)\s/gi, msg: "\"contact\" needs no preposition: \"contact the vendor\".", fix: m => m[1] + " " },
+  { id: "reply-me", cat: "Verb + preposition", re: /\b(reply|replied|replies|replying|respond(?:ed|s|ing)?)\s+(me|us|him|her|them|you)\b/gi, msg: "Use \"reply TO me\" / \"respond TO you\".", fix: m => m[1] + " to " + m[2] },
+  { id: "attend-to", cat: "Verb + preposition", re: /\b(attend(?:ed|ing|s)?)\s+to\s+(?=(the|a|our|this|tomorrow's|today's)\s+(meeting|conference|event|workshop|session|call|stand-up|webinar))/gi, msg: "\"attend the meeting\". No \"to\".", fix: m => m[1] + " " },
+  { id: "call-to", cat: "Verb + preposition", re: /\b(call(?:ed|ing|s)?)\s+to\s+(you|me|him|her|them|us)\b/gi, msg: "\"call you\". No \"to\".", fix: m => m[1] + " " + m[2] },
+  { id: "agree", cat: "Verb", re: /\b(i|we|they|you)\s+(am|are|'m|'re)\s+agree\b/gi, msg: "\"agree\" is a verb: \"I agree\", not \"I am agree\".", fix: m => m[1] + " agree" },
+  { id: "uncountable", cat: "Uncountable noun", re: /\b(information|advice|equipment|feedback|software|hardware|furniture|research|knowledge|evidence|baggage|luggage)s\b/gi, msg: "This noun is uncountable in English. No plural -s.", fix: m => m[1] },
+  { id: "more-er", cat: "Comparative", re: /\bmore\s+(better|worse|faster|bigger|easier|cheaper|smarter|higher|lower|larger|smaller|quicker)\b/gi, msg: "Don't double the comparative: just \"better\", \"faster\".", fix: m => m[1] },
+  { id: "since-period", cat: "for / since", re: /\bsince\s+((?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|a few|several|many)\s+(?:years?|months?|weeks?|days?|hours?))\b/gi, msg: "Use FOR with a length of time (for 3 years). SINCE needs a start point (since 2021).", fix: m => "for " + m[1] },
+  { id: "look-forward", cat: "look forward to + -ing", re: /\b(look(?:ing)?\s+forward\s+to)\s+(hear|see|meet|work|talk|receive|speak|discuss|get|join|collaborate)\b/gi, msg: "\"look forward to\" + -ing: \"look forward to hearing from you\".", fix: m => m[1] + " " + ing(m[2]) },
+  { id: "by-until", cat: "by / until", re: /\b(send|submit|finish|complete|deliver|share|update|fix|get back to you|reply)\b[^.?!]{0,30}?\buntil\b/gi, msg: "For a deadline use BY (by Friday). UNTIL means a situation continues." },
+  { id: "do-mistake", cat: "Collocation", re: /\b(do|did|does|doing|done)\s+(a\s+|the\s+|many\s+|some\s+)?(mistakes?)\b/gi, msg: "Collocation: MAKE a mistake.", fix: m => ({ do: "make", did: "made", does: "makes", doing: "making", done: "made" })[m[1].toLowerCase()] + " " + (m[2] || "") + m[3] },
+  { id: "make-meeting", cat: "Collocation", re: /\bmake\s+a\s+meeting\b/gi, msg: "Say \"have / hold / set up a meeting\".", fix: () => "set up a meeting" },
+  { id: "modal-to", cat: "Modal verb", re: /\b(could|can|would|should|will|must|might|may)\s+(you\s+)?(please\s+)?to\s+(?!do\s+with)([a-z]+)/gi, msg: "No \"to\" after a modal verb: \"Could you please send...\".", fix: m => m[1] + " " + (m[2] || "") + (m[3] || "") + m[4] },
+  { id: "want-that", cat: "Verb pattern", re: /\b(want(?:s|ed)?|hope(?:s|d)?\s+to\s+want)\s+that\s+(i|we|you|he|she|they)\b/gi, msg: "Use \"want to + verb\" or \"want someone to + verb\"." },
+  { id: "return-back", cat: "Redundancy", re: /\b(return(?:ed|s|ing)?)\s+back\b/gi, msg: "\"return\" already means go back. Drop \"back\".", fix: m => m[1] },
+  { id: "question-to", cat: "Preposition", re: /\b(a|one|some|few)\s+(questions?)\s+to\s+(you|him|her|them)\b/gi, msg: "Say \"a question FOR you\".", fix: m => m[1] + " " + m[2] + " for " + m[3] },
+  { id: "according-me", cat: "Expression", re: /\baccording\s+to\s+(me|my\s+opinion)\b/gi, msg: "Say \"In my opinion\". \"According to\" is for other sources.", fix: () => "in my opinion" },
+  { id: "depend-of", cat: "Verb + preposition", re: /\b(depend(?:s|ed|ing)?)\s+(of|from)\b/gi, msg: "\"depend ON\".", fix: m => m[1] + " on" },
+  { id: "passive-trend", cat: "Describing trends", re: /\b(is|are|was|were)\s+(increased|decreased)\s+(?!by\s+(us|the|our|we))/gi, msg: "Trend verbs are usually active: \"Users increased by 20%\".", fix: m => m[2] + " " },
+  { id: "if-would", cat: "Conditionals", re: /\bif\s+(i|we|you|he|she|they)\s+would\s+have\b/gi, msg: "In the if-part use \"had + p.p.\": If I had checked ...", fix: m => "if " + m[1] + " had" },
+  { id: "should-have-base", cat: "Regrets", re: /\b(should|would|could)\s+have\s+(check|send|ask|tell|test|encrypt|review|call|wait|know|see|do|go|make)\b/gi, msg: "After should/would/could have, use the past participle (checked, sent, told).", fix: m => m[1] + " have " + pp(m[2]) }
+];
+function ing(v) { v = v.toLowerCase(); if (v === "get") return "getting"; if (/e$/.test(v) && v !== "see") return v.slice(0, -1) + "ing"; return v + "ing"; }
+function pp(v) { const irr = { send: "sent", tell: "told", know: "known", see: "seen", do: "done", go: "gone", make: "made" }; v = v.toLowerCase(); return irr[v] || (v.endsWith("e") ? v + "d" : v + "ed"); }
+const AN_EXC = /^(uni|use|usu|uti|eu|one|once|ur[aeiou])/i, H_SILENT = /^(hour|honest|honor|honour|heir)/i;
+function grammarCheck(text, opt = {}) {
+  const out = [];
+  RULES.forEach(r => {
+    r.re.lastIndex = 0; let m;
+    while ((m = r.re.exec(text))) {
+      if (r.id === "modal-to" && /^(would|will)$/i.test(m[1]) === false && /\bhave\s+to\b/i.test(m[0])) continue;
+      out.push({ id: r.id, cat: r.cat, msg: r.msg, hit: m[0].trim(), fix: r.fix ? r.fix(m).trim() : null, i: m.index });
+      if (!r.re.global) break;
+    }
+  });
+  // 3rd person singular
+  text.replace(/\b(\w+)?\s*\b(he|she|it)\s+(don't|do not|have)\b/gi, (all, prev, s, v, i) => {
+    if (prev && SUBJ_MODAL.test(prev)) return all;
+    out.push({ id: "3sg", cat: "Subject–verb agreement", msg: "Third person singular: \"he doesn't\", \"she has\".", hit: (s + " " + v), fix: s + " " + (v.toLowerCase() === "have" ? "has" : "doesn't"), i });
+    return all;
+  });
+  // a / an
+  text.replace(/\b(a|an)\s+([A-Za-z][\w-]*)/g, (all, art, w, i) => {
+    const acr = /^[A-Z]{2,}/.test(w);
+    let vowel = acr ? "AEFHILMNORSX".includes(w[0]) : (/^[aeiou]/i.test(w) && !AN_EXC.test(w)) || H_SILENT.test(w);
+    if (art.toLowerCase() === "a" && vowel) out.push({ id: "a-an", cat: "Articles", msg: "Use \"an\" before a vowel sound (an IoT sensor, an hour).", hit: all, fix: (art === "A" ? "An " : "an ") + w, i });
+    if (art.toLowerCase() === "an" && !vowel) out.push({ id: "a-an", cat: "Articles", msg: "Use \"a\" before a consonant sound (a user, a sensor).", hit: all, fix: (art === "An" ? "A " : "a ") + w, i });
+    return all;
+  });
+  // repeated words
+  text.replace(/\b(\w+)\s+\1\b/gi, (all, w, i) => { if (!/^(that|had|very|bye)$/i.test(w)) out.push({ id: "repeat", cat: "Typo", msg: "Repeated word.", hit: all, fix: w, i }); return all; });
+  if (!opt.speech) {
+    text.replace(/(^|\s)i(?=[\s',.?!]|$)/g, (all, sp, i) => { out.push({ id: "i-lower", cat: "Mechanics", msg: "Always capitalize \"I\".", hit: "i", fix: "I", i }); return all; });
+    const sentences = text.split(/(?<=[.!?])\s+|\n+/).map(s => s.trim()).filter(Boolean);
+    sentences.forEach(s => { if (/^[a-z]/.test(s) && !/^(e\.g|i\.e)/.test(s)) out.push({ id: "capital", cat: "Mechanics", msg: "Start each sentence with a capital letter.", hit: s.split(" ")[0], fix: s[0].toUpperCase() + s.split(" ")[0].slice(1), i: text.indexOf(s) }); });
+    const last = text.trim().split("\n").pop().trim();
+    if (text.trim().split(/\s+/).length >= 5 && last && !/[.!?)"]$/.test(last) && !/^(best|thanks|regards|cheers|sincerely|jin|[A-Z][a-z]+),?$/i.test(last)) out.push({ id: "punct", cat: "Mechanics", msg: "End your sentence with punctuation.", hit: last.split(" ").slice(-1)[0], fix: null, i: text.length });
+  }
+  const seen = new Set();
+  return out.filter(o => { const k = o.id + o.i; if (seen.has(k)) return false; seen.add(k); return true; }).sort((a, b) => a.i - b.i);
+}
+function logHits(issues) { issues.forEach(g => { S.gHits[g.id] = S.gHits[g.id] || { n: 0, cat: g.cat, msg: g.msg, ex: [] }; const h = S.gHits[g.id]; h.n++; h.cat = g.cat; h.msg = g.msg; if (g.hit && !h.ex.includes(g.hit)) { h.ex.unshift(g.hit); h.ex = h.ex.slice(0, 4); } }); save(); }
+function issuesHTML(issues) {
+  if (!issues.length) return `<div class="gc ok">✅ No grammar flags. Nice and clean!</div>`;
+  return `<div class="gc">${issues.map(g => `<div class="gi"><span class="tag">${esc(g.cat)}</span><div><s>${esc(g.hit)}</s>${g.fix ? ` → <b>${esc(g.fix)}</b>` : ""}<br><small>${esc(g.msg)}</small></div></div>`).join("")}</div>`;
+}
+
+/* ---------- text matching ---------- */
+const CONTR = { "i'm": "i am", "you're": "you are", "we're": "we are", "they're": "they are", "it's": "it is", "that's": "that is", "i've": "i have", "we've": "we have", "you've": "you have", "i'll": "i will", "we'll": "we will", "you'll": "you will", "i'd": "i would", "we'd": "we would", "don't": "do not", "doesn't": "does not", "didn't": "did not", "can't": "cannot", "won't": "will not", "wouldn't": "would not", "isn't": "is not", "aren't": "are not", "here's": "here is", "what's": "what is", "let's": "let us", "there's": "there is", "haven't": "have not", "hasn't": "has not" };
+const norm = s => String(s).toLowerCase().replace(/[’‘]/g, "'").replace(/…/g, " ").replace(/[^a-z0-9%'\s/-]/g, " ").split(/\s+/).filter(Boolean).map(w => CONTR[w] || w).join(" ").replace(/-/g, " ").replace(/\s+/g, " ").trim();
+const words = s => norm(s).split(" ").filter(Boolean);
+function lcsMatch(target, said) { // returns array of booleans for target words
+  const a = words(target), b = words(said), dp = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
+  for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--) dp[i][j] = a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+  const hit = new Array(a.length).fill(false); let i = 0, j = 0;
+  while (i < a.length && j < b.length) { if (a[i] === b[j]) { hit[i] = true; i++; j++; } else if (dp[i + 1][j] >= dp[i][j + 1]) i++; else j++; }
+  return { a, hit, score: a.length ? Math.round(100 * hit.filter(Boolean).length / a.length) : 0 };
+}
+function markWords(target, said) { const r = lcsMatch(target, said); return { html: r.a.map((w, k) => `<span class="${r.hit[k] ? "w-ok" : "w-miss"}">${esc(w)}</span>`).join(" "), score: r.score }; }
+function groupsHit(text, groups) { const t = " " + norm(text) + " "; return groups.map(g => g.some(p => t.includes(norm(p)) || (p.length > 4 && t.includes(" " + norm(p))))); }
+
+/* ---------- speech ---------- */
+let voice = null;
+function pickVoice() { const v = speechSynthesis.getVoices().filter(v => /en[-_]US/i.test(v.lang)); voice = v.find(x => /Samantha|Google US|Aria|Jenny|Ava|Allison/i.test(x.name)) || v[0] || null; }
+if ("speechSynthesis" in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function say(text, rate) {
+  if (!("speechSynthesis" in window)) return toast("Text-to-speech isn't supported in this browser");
+  speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text.replace(/\[X\]/g, "ten").replace(/\.\.\./g, " "));
+  u.lang = "en-US"; if (voice) u.voice = voice; u.rate = rate || S.settings.rate; speechSynthesis.speak(u);
+}
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null;
+function listen(onPartial) {
+  return new Promise((res, rej) => {
+    if (!SR) return rej("unsupported");
+    try { speechSynthesis.cancel(); } catch (e) {}
+    rec = new SR(); rec.lang = "en-US"; rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1;
+    let final = "";
+    rec.onresult = e => { let t = ""; for (const r of e.results) t += r[0].transcript; final = t; onPartial && onPartial(t); };
+    rec.onerror = e => rej(e.error); rec.onend = () => res(final.trim()); rec.start();
+  });
+}
+function stopListen() { try { rec && rec.stop(); } catch (e) {} }
+
+/* ---------- card builders ---------- */
+const CARDS = {};
+function addCard(c) { CARDS[c.id] = c; return c; }
+function buildAll() {
+  U.forEach(u => {
+    const allW = U.flatMap(x => x.vocab.map(v => v.w));
+    u.vocab.forEach((v, i) => {
+      const others = () => pick(u.vocab.filter(x => x.w !== v.w).map(x => x.w), 3);
+      addCard({ id: `${u.id}-v${i}-def`, u: u.id, kind: "vocab", type: "mcq", gen: () => { const o = shuffle([v.w, ...others()]); return { q: v.d, label: "Which word matches this meaning?", o, a: o.indexOf(v.w), x: `<b>${esc(v.w)}</b> · ${esc(v.ko)}<br><i>${esc(v.ex)}</i>`, speak: v.ex }; } });
+      addCard({ id: `${u.id}-v${i}-gap`, u: u.id, kind: "vocab", type: "mcq", gen: () => { const o = shuffle([v.w, ...others()]); const blank = v.ex.replace(new RegExp(v.w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\w*", "i"), "_____"); return { q: blank === v.ex ? v.d : blank, label: "Fill in the blank", hintKo: v.ko, o, a: o.indexOf(v.w), x: `<i>${esc(v.ex)}</i>`, speak: v.ex }; } });
+      addCard({ id: `${u.id}-v${i}-ko`, u: u.id, kind: "vocab", type: "mcq", gen: () => { const o = shuffle([v.w, ...pick(allW.filter(x => x !== v.w), 3)]); return { q: v.ko, label: "Korean → English", o, a: o.indexOf(v.w), x: `<b>${esc(v.w)}</b>: ${esc(v.d)}`, speak: v.w }; } });
+    });
+    u.expr.forEach((e, i) => {
+      addCard({ id: `${u.id}-e${i}-ko`, u: u.id, kind: "expr", type: "mcq", gen: () => { const o = shuffle([e.e, ...pick(U.flatMap(x => x.expr).filter(x => x.e !== e.e).map(x => x.e), 3)]); return { q: e.ko, label: "Which expression means this?", o, a: o.indexOf(e.e), x: `<i>${esc(e.ex)}</i>`, speak: e.ex }; } });
+      addCard({ id: `${u.id}-e${i}-say`, u: u.id, kind: "speak", type: "speak", text: e.ex, ko: e.ko });
+    });
+    u.grammar.items.forEach((g, i) => {
+      if (g.t === "mcq") addCard({ id: `${u.id}-g${i}`, u: u.id, kind: "grammar", type: "mcq", gen: () => ({ q: g.q, label: "Choose the correct form", o: g.o, a: g.a, x: esc(g.x), speak: g.q.replace("___", g.o[g.a]) }) });
+      if (g.t === "fix") addCard({ id: `${u.id}-g${i}`, u: u.id, kind: "grammar", type: "fix", wrong: g.w, answers: g.a, x: g.x });
+      if (g.t === "order") addCard({ id: `${u.id}-g${i}`, u: u.id, kind: "grammar", type: "order", answer: g.a });
+    });
+    const dict = [u.expr[0].ex, u.expr[2].ex, u.roleplay.turns[1].model];
+    dict.forEach((t, i) => addCard({ id: `${u.id}-d${i}`, u: u.id, kind: "listen", type: "dictation", text: t }));
+    u.roleplay.turns.forEach((t, i) => addCard({ id: `${u.id}-r${i}`, u: u.id, kind: "rp", type: "rp", turn: t, partner: u.roleplay.partner, avatar: u.roleplay.avatar, n: i }));
+    u.roleplay.turns.forEach((t, i) => addCard({ id: `${u.id}-s${i}`, u: u.id, kind: "speak", type: "speak", text: t.model, ko: t.hint }));
+    addCard({ id: `${u.id}-w`, u: u.id, kind: "write", type: "write", w: u.writing });
+  });
+}
+buildAll();
+const unitById = id => U.find(u => u.id === id);
+const ACTS = [
+  { k: "vocab", icon: "🔤", name: "New Words", desc: "8 smart-city & IT words" },
+  { k: "expr", icon: "💬", name: "Business Expressions", desc: "4 phrases you'll use at work" },
+  { k: "grammar", icon: "🛠️", name: "Grammar Check", desc: "Fix the most common mistakes" },
+  { k: "listen", icon: "🎧", name: "Listen & Shadow", desc: "Dictation + speak it back" },
+  { k: "rp", icon: "🎭", name: "Role-play", desc: "Speak in a real scene" },
+  { k: "write", icon: "✍️", name: "Writing Task", desc: "Email or message, auto-checked" }
+];
+function learnCards(u, k) {
+  if (k === "vocab") return u.vocab.map((v, i) => ({ id: `${u.id}-vl${i}`, type: "learn", kind: "vocab", html: `<div class="big">${esc(v.w)}</div><div class="ko">${esc(v.ko)}</div><p>${esc(v.d)}</p><p class="ex">“${esc(v.ex)}”</p>`, speak: v.w + ". " + v.ex }));
+  if (k === "expr") return u.expr.map((e, i) => ({ id: `${u.id}-el${i}`, type: "learn", kind: "expr", html: `<div class="big sm">${esc(e.e)}</div><div class="ko">${esc(e.ko)}</div><p class="ex">“${esc(e.ex)}”</p>`, speak: e.ex }));
+  if (k === "grammar") return [{ id: `${u.id}-gl`, type: "learn", kind: "grammar", html: `<div class="big sm">${esc(u.grammar.title)}</div><div class="ko">${esc(u.grammar.ko)}</div><p>${esc(u.grammar.rule)}</p>` }];
+  return [];
+}
+function sessionCards(u, k) {
+  const ids = Object.keys(CARDS).filter(id => CARDS[id].u === u.id);
+  if (k === "vocab") return [...learnCards(u, k), ...shuffle(u.vocab.map((v, i) => CARDS[`${u.id}-v${i}-${["def", "gap", "ko"][i % 3]}`])), ...pick(u.vocab.map((v, i) => CARDS[`${u.id}-v${i}-${["ko", "def", "gap"][i % 3]}`]), 4)];
+  if (k === "expr") return [...learnCards(u, k), ...shuffle(u.expr.map((e, i) => CARDS[`${u.id}-e${i}-ko`])), ...u.expr.map((e, i) => CARDS[`${u.id}-e${i}-say`])];
+  if (k === "grammar") return [...learnCards(u, k), ...u.grammar.items.map((g, i) => CARDS[`${u.id}-g${i}`])];
+  if (k === "listen") return [...[0, 1, 2].map(i => CARDS[`${u.id}-d${i}`]), ...[0, 1, 2].map(i => CARDS[`${u.id}-s${i}`])];
+  if (k === "rp") return [0, 1, 2].map(i => CARDS[`${u.id}-r${i}`]);
+  if (k === "write") return [CARDS[`${u.id}-w`]];
+  return ids.map(id => CARDS[id]);
+}
+
+/* ---------- router ---------- */
+let tab = "home", session = null;
+function nav(t) { tab = t; session = null; stopListen(); try { speechSynthesis.cancel(); } catch (e) {} render(); scrollTo(0, 0); }
+function render() {
+  if (session) return renderSession();
+  const v = { home: viewHome, scenes: viewScenes, review: viewReview, me: viewMe, unit: viewUnit, checker: viewChecker, report: viewReport }[tab] || viewHome;
+  app.innerHTML = v() + navBar();
+  bind();
+}
+function navBar() {
+  const due = dueList().length;
+  const it = (k, ic, l) => `<button class="nb ${tab === k || (k === "scenes" && tab === "unit") || (k === "review" && (tab === "checker" || tab === "report")) ? "on" : ""}" data-nav="${k}"><span>${ic}</span>${l}${k === "review" && due ? `<i class="dot">${due}</i>` : ""}</button>`;
+  return `<nav class="bottom">${it("home", "🏠", "Home")}${it("scenes", "🎬", "Scenes")}${it("review", "🔁", "Review")}${it("me", "👤", "Me")}</nav>`;
+}
+function bind() {
+  app.querySelectorAll("[data-nav]").forEach(b => b.onclick = () => nav(b.dataset.nav));
+  app.querySelectorAll("[data-unit]").forEach(b => b.onclick = () => { curUnit = b.dataset.unit; nav("unit"); });
+  app.querySelectorAll("[data-act]").forEach(b => b.onclick = () => startActivity(curUnit, b.dataset.act));
+  app.querySelectorAll("[data-say]").forEach(b => b.onclick = e => { e.stopPropagation(); say(b.dataset.say); });
+  const h = handlers[tab]; h && h();
+}
+const handlers = {};
+let curUnit = "u1";
+
+/* ---------- helpers for views ---------- */
+function unitProgress(u) { return ACTS.filter(a => S.done[u.id + ":" + a.k]).length; }
+function nextUnit() { return U.find(u => unitProgress(u) < 6) || U[0]; }
+function skillStats() {
+  const k = {}; S.log.forEach(l => { const g = k[l.k] = k[l.k] || { ok: 0, n: 0 }; g.n++; if (l.ok) g.ok++; }); return k;
+}
+function ring(pct, label, sub) {
+  const r = 34, c = 2 * Math.PI * r, p = Math.min(1, pct);
+  return `<svg viewBox="0 0 84 84" class="ring"><circle cx="42" cy="42" r="${r}" class="rbg"/><circle cx="42" cy="42" r="${r}" class="rfg" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - p)}"/><text x="42" y="42" class="rt">${label}</text><text x="42" y="56" class="rs">${sub}</text></svg>`;
+}
+const greet = () => { const h = new Date().getHours(); return h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening"; };
+
+/* ---------- views ---------- */
+function viewHome() {
+  const L = levelOf(S.xp), due = dueList().length, nu = nextUnit(), todayXP = S.days[today()] || 0;
+  const weekAgo = !S.lastReport || Date.now() - S.lastReport > 6 * DAY;
+  const showReport = S.log.length >= 15 && weekAgo;
+  return `<header class="top">
+    <div><div class="hi">${greet()} 👋</div><h1>Intern English</h1></div>
+    <div class="pills"><span class="pill">🔥 ${S.streak}</span><span class="pill">⭐ ${S.xp}</span></div>
+  </header>
+  <section class="card hero">
+    ${ring(todayXP / GOAL, todayXP, "/ " + GOAL + " XP")}
+    <div><div class="lv">Level ${L.i + 1} · <b>${L.name}</b></div>
+      <div class="bar"><i style="width:${L.next ? Math.round(100 * (S.xp - L.cur) / (L.next - L.cur)) : 100}%"></i></div>
+      <small>${L.next ? (L.next - S.xp) + " XP to " + LEVELS[L.i + 1][1] : "Top of the org chart!"}</small>
+      <div class="quote">“Come rain or shine…” Ben is at work by 7:15. Your goal today: ${GOAL} XP.</div></div>
+  </section>
+  ${showReport ? `<button class="card cta ink" data-nav="report"><span class="em">📈</span><div><b>Your weekly mistake report is ready</b><small>See your patterns and what to fix this week</small></div><span class="go">›</span></button>` : ""}
+  ${due ? `<button class="card cta coral" id="goReview"><span class="em">🔁</span><div><b>${due} mistake${due > 1 ? "s" : ""} to review</b><small>Fix them now before they become habits</small></div><span class="go">›</span></button>` : ""}
+  <h2>Continue</h2>
+  <button class="card scene" data-unit="${nu.id}">
+    <span class="em big">${nu.emoji}</span><div><small>Scene ${U.indexOf(nu) + 1} · ${esc(nu.theme)}</small><b>${esc(nu.title)}</b>
+    <div class="dots">${ACTS.map(a => `<i class="${S.done[nu.id + ":" + a.k] ? "on" : ""}"></i>`).join("")}</div></div><span class="go">›</span></button>
+  <h2>Quick play</h2>
+  <div class="grid2">
+    <button class="card tile" id="goSpeed"><span class="em">⚡</span><b>Jules Standard Time</b><small>60-sec speed round · best ${S.best.speed || 0}</small></button>
+    <button class="card tile" id="goMix"><span class="em">🎲</span><b>Daily Mix</b><small>10 cards: reviews + new</small></button>
+    <button class="card tile" id="goRP"><span class="em">🎭</span><b>Surprise Role-play</b><small>Random scene, speak!</small></button>
+    <button class="card tile" data-nav="checker"><span class="em">🩺</span><b>Email Doctor</b><small>Grammar-check your own text</small></button>
+  </div>`;
+}
+handlers.home = () => {
+  const r = $("#goReview"); if (r) r.onclick = startReview;
+  $("#goSpeed").onclick = startSpeed; $("#goMix").onclick = startMix;
+  $("#goRP").onclick = () => { const u = U[Math.floor(Math.random() * U.length)]; curUnit = u.id; startActivity(u.id, "rp"); };
+};
+function viewScenes() {
+  return `<header class="top"><div><div class="hi">8 scenes · 48 activities</div><h1>Scenes</h1></div></header>
+  <p class="lead">Each scene starts with a moment from <i>The Intern</i>, then drops you into a smart-city / IT version of it.</p>
+  ${U.map((u, i) => { const p = unitProgress(u); return `<button class="card scene" data-unit="${u.id}"><span class="em big">${u.emoji}</span><div><small>Scene ${i + 1} · ${esc(u.theme)}</small><b>${esc(u.title)}</b><div class="dots">${ACTS.map(a => `<i class="${S.done[u.id + ":" + a.k] ? "on" : ""}"></i>`).join("")}</div></div>${p === 6 ? `<span class="go done">✓</span>` : `<span class="go">›</span>`}</button>`; }).join("")}`;
+}
+function viewUnit() {
+  const u = unitById(curUnit), i = U.indexOf(u);
+  return `<header class="top"><button class="back" data-nav="scenes">‹</button><div><div class="hi">Scene ${i + 1} · ${esc(u.theme)}</div><h1>${u.emoji} ${esc(u.title)}</h1></div></header>
+  <section class="card movie">
+    <div class="mtag">🎬 Movie moment <span>${esc(u.movie.time)}</span></div>
+    <p>${esc(u.movie.recap)}</p>
+    <blockquote><button class="spk" data-say="${esc(u.movie.line)}">🔊</button>“${esc(u.movie.line)}”${S.settings.ko ? `<small>${esc(u.movie.ko)}</small>` : ""}</blockquote>
+    <p class="tip">💡 ${esc(u.movie.tip)}</p>
+  </section>
+  <section class="card world"><div class="mtag teal">🏙️ Now, your world</div><p>${esc(u.world)}</p></section>
+  <h2>Activities</h2>
+  ${ACTS.map(a => { const st = S.done[u.id + ":" + a.k]; return `<button class="card act" data-act="${a.k}"><span class="em">${a.icon}</span><div><b>${a.name}</b><small>${a.desc}</small></div><span class="stars">${st ? "★".repeat(st) + "☆".repeat(3 - st) : "›"}</span></button>`; }).join("")}`;
+}
+function viewReview() {
+  const ms = Object.values(S.mistakes).filter(m => CARDS[m.id]), due = dueList();
+  const byKind = {}; ms.forEach(m => (byKind[m.k] = byKind[m.k] || []).push(m));
+  const top = Object.entries(S.gHits).sort((a, b) => b[1].n - a[1].n).slice(0, 5);
+  return `<header class="top"><div><div class="hi">Spaced repetition · ${S.cleared} mastered</div><h1>Review</h1></div></header>
+  <section class="card hero2">
+    <div class="num">${due.length}</div><div><b>due now</b><small>${ms.length} in your mistake notebook. Each one needs 4 correct reviews spread over days (now → 1d → 3d → 7d) to graduate.</small></div>
+  </section>
+  <button class="btn primary wide" id="startRev" ${due.length ? "" : "disabled"}>${due.length ? "Start review (" + Math.min(due.length, 12) + ")" : "Nothing due. Go learn something new! 🎉"}</button>
+  <div class="grid2" style="margin-top:12px">
+    <button class="card tile" data-nav="checker"><span class="em">🩺</span><b>Email Doctor</b><small>Check any text</small></button>
+    <button class="card tile" data-nav="report"><span class="em">📈</span><b>Mistake Report</b><small>Your patterns</small></button>
+  </div>
+  ${top.length ? `<h2>Your top grammar patterns</h2><section class="card">${top.map(([id, h]) => `<div class="pat"><div><b>${esc(h.cat)}</b><small>${esc(h.msg)}</small>${h.ex.length ? `<small class="exs">You wrote: ${h.ex.map(e => `<s>${esc(e)}</s>`).join(", ")}</small>` : ""}</div><span class="cnt">×${h.n}</span></div>`).join("")}</section>` : ""}
+  <h2>Mistake notebook</h2>
+  ${ms.length ? Object.entries(byKind).map(([k, list]) => `<details class="card nb2" ${list.length < 4 ? "open" : ""}><summary><b>${KIND_LABEL[k] || k}</b><span class="cnt">${list.length}</span></summary>${list.sort((a, b) => b.n - a.n).map(m => noteRow(m)).join("")}</details>`).join("") : `<p class="lead">No mistakes yet. Every wrong answer lands here automatically, so you can come back to it.</p>`}`;
+}
+function noteRow(m) {
+  const c = CARDS[m.id], u = unitById(c.u); let q = "", a = "";
+  if (c.type === "mcq") { const g = c.gen(); q = g.q; a = g.o[g.a]; }
+  if (c.type === "fix") { q = c.wrong; a = c.answers[0]; }
+  if (c.type === "order" || c.type === "dictation") { q = c.type === "order" ? "Word order" : "Dictation"; a = c.answer || c.text; }
+  if (c.type === "speak") { q = "Say it"; a = c.text; }
+  if (c.type === "rp") { q = c.turn.npc; a = c.turn.model; }
+  if (c.type === "write") { q = c.w.task; a = "See model answer"; }
+  const box = "●".repeat(m.box) + "○".repeat(4 - m.box);
+  return `<div class="nrow"><small>${u.emoji} ${esc(u.title)} · <span title="progress">${box}</span> · missed ×${m.n}</small><div>${esc(q)}</div>${m.your ? `<div class="yours">You: <s>${esc(m.your)}</s></div>` : ""}<div class="right">✓ ${esc(a)}</div></div>`;
+}
+handlers.review = () => { const b = $("#startRev"); if (b) b.onclick = startReview; };
+function viewChecker() {
+  return `<header class="top"><button class="back" data-nav="review">‹</button><div><div class="hi">Rule-based checker for Korean speakers</div><h1>🩺 Email Doctor</h1></div></header>
+  <p class="lead">Paste a work email or message. It checks the errors Korean speakers make most often, like "discuss about", "send until Friday", "informations", and a/an.</p>
+  <textarea id="chk" rows="8" placeholder="e.g. Hi Sam, I want to discuss about the informations from the IoT sensors. I will send you the report until Friday.">${esc(S._draft || "")}</textarea>
+  <button class="btn primary wide" id="runChk">Check my text</button><div id="chkOut"></div>
+  <p class="note">Note: this is a pattern checker, not AI. It catches common mistakes but not every error. Use it as a second pair of eyes.</p>`;
+}
+handlers.checker = () => {
+  $("#runChk").onclick = () => {
+    const t = $("#chk").value; S._draft = t; const iss = grammarCheck(t); logHits(iss);
+    $("#chkOut").innerHTML = issuesHTML(iss) + (iss.some(i => i.fix) ? `<button class="btn ghost wide" id="applyFix">Apply suggested fixes</button>` : "");
+    const af = $("#applyFix"); if (af) af.onclick = () => { let s = t; iss.filter(i => i.fix).sort((a, b) => b.i - a.i).forEach(i => { const p = s.indexOf(i.hit, Math.max(0, i.i - 2)); if (p >= 0) s = s.slice(0, p) + i.fix + s.slice(p + i.hit.length); }); $("#chk").value = s; S._draft = s; save(); toast("Fixes applied ✓"); };
+    save();
+  };
+};
+function viewReport() {
+  S.lastReport = Date.now(); save();
+  const wk = S.log.filter(l => l.t > Date.now() - 7 * DAY), ok = wk.filter(l => l.ok).length;
+  const ks = {}; wk.forEach(l => { const g = ks[l.k] = ks[l.k] || { ok: 0, n: 0 }; g.n++; if (l.ok) g.ok++; });
+  const weak = Object.entries(ks).filter(([, g]) => g.n >= 3).sort((a, b) => a[1].ok / a[1].n - b[1].ok / b[1].n)[0];
+  const byU = {}; Object.values(S.mistakes).forEach(m => byU[m.u] = (byU[m.u] || 0) + 1);
+  const wu = Object.entries(byU).sort((a, b) => b[1] - a[1])[0];
+  const top = Object.entries(S.gHits).sort((a, b) => b[1].n - a[1].n).slice(0, 3);
+  const days = Array.from({ length: 7 }, (_, i) => { const d = new Date(Date.now() - (6 - i) * DAY); const k = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); return { l: "SMTWTFS"[d.getDay()], v: S.days[k] || 0 }; });
+  const mx = Math.max(GOAL, ...days.map(d => d.v));
+  return `<header class="top"><button class="back" data-nav="review">‹</button><div><div class="hi">Last 7 days</div><h1>📈 Weekly report</h1></div></header>
+  <section class="card"><div class="chart">${days.map(d => `<div class="col"><i style="height:${Math.round(100 * d.v / mx)}%" class="${d.v >= GOAL ? "hit" : ""}"></i><small>${d.l}</small></div>`).join("")}</div>
+  <div class="kpis"><div><b>${wk.length}</b><small>answers</small></div><div><b>${wk.length ? Math.round(100 * ok / wk.length) : 0}%</b><small>accuracy</small></div><div><b>${S.cleared}</b><small>mastered</small></div></div></section>
+  <h2>What to focus on</h2>
+  <section class="card">
+    ${weak ? `<div class="pat"><div><b>Weakest skill: ${KIND_LABEL[weak[0]]}</b><small>${Math.round(100 * weak[1].ok / weak[1].n)}% correct this week. Do one ${KIND_LABEL[weak[0]]} activity a day.</small></div></div>` : ""}
+    ${wu ? `<div class="pat"><div><b>Most mistakes: ${unitById(wu[0]).emoji} ${esc(unitById(wu[0]).title)}</b><small>${wu[1]} open items. Replay this scene's grammar + role-play.</small></div><button class="btn sm" data-unit="${wu[0]}">Open</button></div>` : ""}
+    ${top.map(([, h]) => `<div class="pat"><div><b>Habit to break: ${esc(h.cat)}</b><small>${esc(h.msg)}</small></div><span class="cnt">×${h.n}</span></div>`).join("")}
+    ${!weak && !wu && !top.length ? `<p class="lead">Not enough data yet. Do a few activities and come back!</p>` : ""}
+  </section>
+  <button class="btn primary wide" id="repRev">Review my mistakes now</button>`;
+}
+handlers.report = () => { $("#repRev").onclick = startReview; };
+function viewMe() {
+  const L = levelOf(S.xp), ks = skillStats();
+  return `<header class="top"><div><div class="hi">Level ${L.i + 1}</div><h1>${L.name}</h1></div><div class="pills"><span class="pill">⭐ ${S.xp} XP</span></div></header>
+  <section class="card ladder">${LEVELS.map((l, i) => `<div class="rung ${i <= L.i ? "on" : ""}"><i></i><span>${l[1]}</span><small>${l[0]}</small></div>`).join("")}</section>
+  <h2>Skills</h2><section class="card">${Object.keys(KIND_LABEL).map(k => { const g = ks[k] || { ok: 0, n: 0 }; const p = g.n ? Math.round(100 * g.ok / g.n) : 0; return `<div class="sk"><span>${KIND_LABEL[k]}</span><div class="bar"><i style="width:${p}%"></i></div><b>${g.n ? p + "%" : "–"}</b></div>`; }).join("")}</section>
+  <h2>Badges · ${Object.keys(S.badges).length}/${Object.keys(BADGES).length}</h2>
+  <div class="badges">${Object.entries(BADGES).map(([k, b]) => `<div class="bd ${S.badges[k] ? "on" : ""}"><span>${b[0]}</span><b>${b[1]}</b><small>${b[2]}</small></div>`).join("")}</div>
+  <h2>Settings</h2>
+  <section class="card set">
+    <label>Speech speed <input type="range" id="rate" min="0.6" max="1.2" step="0.05" value="${S.settings.rate}"><b id="rv">${S.settings.rate}×</b></label>
+    <label>Korean hints <input type="checkbox" id="ko" ${S.settings.ko ? "checked" : ""}></label>
+    <label>Sound effects <input type="checkbox" id="snd" ${S.settings.sound ? "checked" : ""}></label>
+    <button class="btn ghost" id="testV">🔊 Test voice</button>
+    <small class="note">Mic: ${SR ? "✅ speech recognition available" : "⚠️ not available in this browser. Use Chrome (Android) or Safari (iPhone). You can still type."}</small>
+  </section>
+  <h2>Your data</h2>
+  <section class="card set">
+    <small class="note">Everything is saved privately in this browser only, with no server or account. Back up your progress to move it to another device.</small>
+    <div class="row"><button class="btn ghost" id="exp">⬇️ Export backup</button><label class="btn ghost">⬆️ Import<input type="file" id="imp" accept="application/json" hidden></label></div>
+    <button class="btn danger" id="reset">Reset all progress</button>
+  </section>`;
+}
+handlers.me = () => {
+  $("#rate").oninput = e => { S.settings.rate = +e.target.value; $("#rv").textContent = S.settings.rate + "×"; save(); };
+  $("#ko").onchange = e => { S.settings.ko = e.target.checked; save(); };
+  $("#snd").onchange = e => { S.settings.sound = e.target.checked; save(); };
+  $("#testV").onclick = () => say("Hi, I'm your new intern. What can I take off your plate today?");
+  $("#exp").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: "application/json" })); a.download = "intern-english-backup-" + today() + ".json"; a.click(); };
+  $("#imp").onchange = e => { const f = e.target.files[0]; if (!f) return; f.text().then(t => { try { S = Object.assign(fresh(), JSON.parse(t)); save(); toast("Backup restored ✓"); render(); } catch (er) { toast("That file didn't work"); } }); };
+  $("#reset").onclick = () => { if (confirm("Delete all progress, XP and mistakes? This can't be undone.")) { S = fresh(); save(); render(); } };
+};
+
+/* ---------- sessions ---------- */
+function startActivity(uid, k) {
+  const u = unitById(uid);
+  session = { title: `${u.emoji} ${ACTS.find(a => a.k === k).name}`, key: uid + ":" + k, cards: sessionCards(u, k), i: 0, ok: 0, graded: 0, combo: 0, xp: 0, hist: [], back: "unit" };
+  render();
+}
+function startReview() {
+  const due = shuffle(dueList()).slice(0, 12);
+  if (!due.length) return toast("Nothing due right now 🎉");
+  session = { title: "🔁 Mistake Review", cards: due.map(m => Object.assign({}, CARDS[m.id], { review: true })), i: 0, ok: 0, graded: 0, combo: 0, xp: 0, hist: [], back: "review" };
+  render();
+}
+function startMix() {
+  const due = shuffle(dueList()).slice(0, 4).map(m => Object.assign({}, CARDS[m.id], { review: true }));
+  const pool = Object.values(CARDS).filter(c => ["mcq", "fix", "order", "dictation", "speak"].includes(c.type) && !S.mistakes[c.id]);
+  session = { title: "🎲 Daily Mix", cards: shuffle([...due, ...pick(pool, 10 - due.length)]), i: 0, ok: 0, graded: 0, combo: 0, xp: 0, hist: [], back: "home" };
+  render();
+}
+function startSpeed() {
+  const pool = Object.values(CARDS).filter(c => c.type === "mcq");
+  session = { title: "⚡ Jules Standard Time", speed: true, cards: shuffle(pool), i: 0, ok: 0, graded: 0, combo: 0, xp: 0, hist: [], back: "home", end: Date.now() + 60000 };
+  render();
+  session.timer = setInterval(() => { if (!session || !session.speed) return; const left = Math.max(0, Math.ceil((session.end - Date.now()) / 1000)); const t = $("#tleft"); if (t) t.textContent = left + "s"; const b = $("#tbar"); if (b) b.style.width = (100 * left / 60) + "%"; if (left <= 0) { clearInterval(session.timer); finishSession(); } }, 250);
+}
+function quitSession() { if (session && session.timer) clearInterval(session.timer); const b = session ? session.back : "home"; session = null; stopListen(); try { speechSynthesis.cancel(); } catch (e) {} tab = b; render(); }
+
+function renderSession() {
+  const s = session; if (s.done) return renderSummary();
+  const c = s.cards[s.i]; if (!c) return finishSession();
+  const prog = s.speed ? `<div class="pbar"><i id="tbar" style="width:100%"></i></div>` : `<div class="pbar"><i style="width:${Math.round(100 * s.i / s.cards.length)}%"></i></div>`;
+  app.innerHTML = `<div class="sess">
+    <header class="stop"><button class="x" id="quit">✕</button>${prog}${s.speed ? `<b id="tleft" class="combo">60s</b>` : s.combo >= 2 ? `<b class="combo">🔥${s.combo}</b>` : `<b class="combo dim">${s.i + 1}/${s.cards.length}</b>`}</header>
+    <div class="stitle">${esc(s.title)}${c.review ? ` <span class="tag">review</span>` : ""}</div>
+    <div id="cardBody">${cardHTML(c)}</div>
+    <div id="fb"></div>
+  </div>`;
+  $("#quit").onclick = () => { if (s.speed || s.i === 0 || confirm("Quit this activity? Progress in this round won't be saved.")) quitSession(); };
+  app.querySelectorAll("[data-say]").forEach(b => b.onclick = () => say(b.dataset.say));
+  cardBind(c);
+}
+function next() { session.i++; session.cur = null; renderSession(); scrollTo(0, 0); }
+function grade(c, ok, your, xpWin) {
+  const s = session; s.graded++;
+  if (ok) { s.ok++; s.combo++; const g = (xpWin || 10) + Math.min(10, Math.max(0, s.combo - 1) * 2); s.xp += g; if (s.combo >= 7) award("combo"); beep(true); }
+  else { s.combo = 0; beep(false); }
+  if (c.id) record(c, ok, your);
+  return ok;
+}
+function fbHTML(ok, body, label) {
+  return `<div class="fbk ${ok ? "good" : "bad"}"><div class="fh">${ok ? pickOne(["Nailed it!", "Spot on!", "Love it!", "Ben would be proud.", "Exactly!"]) : pickOne(["Not quite.", "Close one.", "Almost there.", "Saved to your review."])}</div>${body || ""}<button class="btn ${ok ? "primary" : "coralbtn"} wide" id="nextBtn">${label || "Continue"}</button></div>`;
+}
+const pickOne = a => a[Math.floor(Math.random() * a.length)];
+function showFB(ok, body, label) { $("#fb").innerHTML = fbHTML(ok, body, label); $("#nextBtn").onclick = next; $("#fb").querySelectorAll("[data-say]").forEach(b => b.onclick = () => say(b.dataset.say)); setTimeout(() => $("#fb").scrollIntoView({ behavior: "smooth", block: "end" }), 50); }
+
+function micUI(id) { return `<div class="mic-wrap">${SR ? `<button class="mic" id="${id}"><span>🎙️</span></button><small id="${id}-st">Tap to speak</small>` : `<small class="note">🎙️ Mic not supported here. Type your answer instead.</small>`}</div>`; }
+function bindMic(id, input, onDone) {
+  const b = $("#" + id); if (!b) return;
+  b.onclick = async () => {
+    if (b.classList.contains("live")) return stopListen();
+    b.classList.add("live"); $("#" + id + "-st").textContent = "Listening… tap to stop";
+    try { const t = await listen(p => { input.value = p; }); input.value = t || input.value; if (t) onDone && onDone(); else $("#" + id + "-st").textContent = "Didn't catch that. Try again"; }
+    catch (e) { $("#" + id + "-st").textContent = e === "not-allowed" ? "Mic blocked. Allow it in browser settings" : "Mic error. Try typing"; }
+    b.classList.remove("live"); if ($("#" + id + "-st").textContent.startsWith("Listening")) $("#" + id + "-st").textContent = "Tap to speak";
+  };
+}
+
+function cardHTML(c) {
+  if (c.type === "learn") return `<section class="card learn">${c.html}${c.speak ? `<button class="btn ghost" data-say="${esc(c.speak)}">🔊 Listen</button>` : ""}</section><button class="btn primary wide" id="gotit">Got it →</button>`;
+  if (c.type === "mcq") { const g = c.cur = c.cur || c.gen(); session.cur = g; return `<div class="label">${esc(g.label)}</div><section class="card q">${esc(g.q)}${g.hintKo && S.settings.ko ? `<small class="ko">${esc(g.hintKo)}</small>` : ""}</section><div class="opts">${g.o.map((o, i) => `<button class="opt" data-i="${i}">${esc(o)}</button>`).join("")}</div>`; }
+  if (c.type === "fix") return `<div class="label">🛠️ Find and fix the mistake</div><section class="card q wrong">${esc(c.wrong)}</section><textarea id="ans" rows="2" placeholder="Type the corrected sentence">${esc(c.wrong)}</textarea><button class="btn primary wide" id="chk">Check</button>`;
+  if (c.type === "order") { const t = c.answer.replace(/[.?!]$/, "").split(" "); c.tiles = c.tiles || shuffle(t.map((w, i) => ({ w, i }))); return `<div class="label">🧩 Put the words in order</div><section class="card build" id="built"><span class="ph">Tap words below</span></section><div class="tiles">${c.tiles.map((x, k) => `<button class="tile-w" data-k="${k}">${esc(x.w)}</button>`).join("")}</div><button class="btn primary wide" id="chk" disabled>Check</button>`; }
+  if (c.type === "dictation") return `<div class="label">🎧 Listen and type what you hear</div><section class="card center"><button class="play" data-say="${esc(c.text)}">▶</button><button class="btn ghost sm" id="slow">🐢 Slow</button></section><textarea id="ans" rows="3" placeholder="Type what you hear…"></textarea><button class="btn primary wide" id="chk">Check</button>`;
+  if (c.type === "speak") return `<div class="label">🗣️ Listen, then say it out loud</div><section class="card q">${esc(c.text)}${c.ko && S.settings.ko ? `<small class="ko">${esc(c.ko)}</small>` : ""}<div class="row"><button class="btn ghost sm" data-say="${esc(c.text)}">🔊 Listen</button><button class="btn ghost sm" id="slow">🐢 Slow</button></div></section>${micUI("mic")}<textarea id="ans" rows="2" placeholder="${SR ? "Your speech appears here (or type)" : "Type it from memory"}"></textarea><div class="row"><button class="btn ghost" id="skip">Skip</button><button class="btn primary grow" id="chk">Check</button></div>`;
+  if (c.type === "rp") {
+    const prev = session.hist.map(h => `<div class="bub npc"><i>${esc(c.avatar)}</i><p>${esc(h.npc)}</p></div><div class="bub me"><p>${esc(h.me)}</p></div>`).join("");
+    return `<div class="label">🎭 ${esc(c.partner)}</div><div class="chat">${prev}<div class="bub npc"><i>${esc(c.avatar)}</i><p>${esc(c.turn.npc)}<button class="spk" data-say="${esc(c.turn.npc)}">🔊</button></p></div></div>
+    ${S.settings.ko ? `<div class="hint">💡 ${esc(c.turn.hint)}</div>` : ""}${micUI("mic")}<textarea id="ans" rows="3" placeholder="Speak or type your reply…"></textarea><div class="row"><button class="btn ghost" id="peek">👀 Peek model</button><button class="btn primary grow" id="chk">Send</button></div>`;
+  }
+  if (c.type === "write") return `<div class="label">✍️ Writing task</div><section class="card q">${esc(c.w.task)}${S.settings.ko ? `<small class="ko">${esc(c.w.ko)}</small>` : ""}</section>
+    <div class="reqs">${c.w.req.map((g, i) => `<span class="req" id="rq${i}">${esc(g[0])}</span>`).join("")}<span class="req wc" id="wc">0/${c.w.min} words</span></div>
+    <textarea id="ans" rows="9" placeholder="Start writing… Use the target words above."></textarea><button class="btn primary wide" id="chk">Check my writing</button>`;
+  return "";
+}
+function cardBind(c) {
+  const ans = $("#ans");
+  if (c.type === "learn") $("#gotit").onclick = next;
+  if (c.type === "mcq") {
+    const g = session.cur;
+    app.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+      if (app.querySelector(".opt.locked")) return;
+      const i = +b.dataset.i, ok = i === g.a;
+      app.querySelectorAll(".opt").forEach((o, k) => { o.classList.add("locked"); if (k === g.a) o.classList.add("right"); });
+      if (!ok) b.classList.add("wrong");
+      grade(c, ok, g.o[i]);
+      if (session.speed) { setTimeout(next, ok ? 250 : 700); return; }
+      showFB(ok, `<p>${g.x}</p>${g.speak ? `<button class="btn ghost sm" data-say="${esc(g.speak)}">🔊 Hear it</button>` : ""}`);
+    });
+  }
+  if (c.type === "fix") $("#chk").onclick = () => {
+    const v = ans.value.trim(); if (!v) return; const ok = c.answers.some(a => norm(a) === norm(v));
+    const close = !ok && c.answers.some(a => lcsMatch(a, v).score >= 90 && words(a).length === words(v).length);
+    $("#chk").remove(); grade(c, ok, v, 12);
+    showFB(ok, `${!ok ? `<p>Correct: <b>${esc(c.answers[0])}</b></p>${close ? "<p><small>So close! Check the small words.</small></p>" : ""}` : ""}<p>${esc(c.x)}</p><button class="btn ghost sm" data-say="${esc(c.answers[0])}">🔊 Hear it</button>`);
+  };
+  if (c.type === "order") {
+    const built = []; const box = $("#built");
+    const draw = () => { box.innerHTML = built.length ? built.map((k, n) => `<button class="tile-w in" data-n="${n}">${esc(c.tiles[k].w)}</button>`).join("") : `<span class="ph">Tap words below</span>`; box.querySelectorAll("[data-n]").forEach(b => b.onclick = () => { const k = built.splice(+b.dataset.n, 1)[0]; app.querySelector(`.tile-w[data-k="${k}"]`).classList.remove("used"); draw(); }); $("#chk").disabled = built.length !== c.tiles.length; };
+    app.querySelectorAll(".tiles .tile-w").forEach(b => b.onclick = () => { if (b.classList.contains("used")) return; b.classList.add("used"); built.push(+b.dataset.k); draw(); });
+    $("#chk").onclick = () => { const v = built.map(k => c.tiles[k].w).join(" "); const ok = norm(v) === norm(c.answer); $("#chk").remove(); grade(c, ok, v, 12); showFB(ok, `${ok ? "" : `<p>Correct: <b>${esc(c.answer)}</b></p>`}<button class="btn ghost sm" data-say="${esc(c.answer)}">🔊 Hear it</button>`); };
+  }
+  if (c.type === "dictation") {
+    setTimeout(() => say(c.text), 350); $("#slow").onclick = () => say(c.text, 0.7);
+    $("#chk").onclick = () => { const v = ans.value.trim(); if (!v) return; const r = markWords(c.text, v); const ok = r.score >= 85; $("#chk").remove(); grade(c, ok, v, 12); showFB(ok, `<p class="mw">${r.html}</p><p><small>${r.score}% of words matched. Coral words were missed.</small></p><p><b>${esc(c.text)}</b></p>`); };
+  }
+  if (c.type === "speak") {
+    $("#slow").onclick = () => say(c.text, 0.7);
+    const check = () => { const v = ans.value.trim(); if (!v) return; const r = markWords(c.text, v); const ok = r.score >= 75; if (r.score >= 90) award("speaker"); $("#chk") && $("#chk").remove(); $("#skip") && $("#skip").remove(); grade(c, ok, v, 15); showFB(ok, `<div class="score">${r.score}<small>/100</small></div><p class="mw">${r.html}</p><p><small>${ok ? "Clear and natural. Try it once more at full speed!" : "Listen again and focus on the coral words."}</small></p><button class="btn ghost sm" data-say="${esc(c.text)}">🔊 Listen again</button>`); };
+    bindMic("mic", ans, check); $("#chk").onclick = check; $("#skip").onclick = next;
+  }
+  if (c.type === "rp") {
+    bindMic("mic", ans, null);
+    $("#peek").onclick = () => { ans.placeholder = c.turn.model; $("#peek").textContent = "Model shown ↑"; c._peek = true; };
+    $("#chk").onclick = () => {
+      const v = ans.value.trim(); if (!v) return toast("Say or type something first 🙂");
+      const hits = groupsHit(v, c.turn.keys), nHit = hits.filter(Boolean).length, wc = words(v).length;
+      const iss = grammarCheck(v, { speech: true }); logHits(iss);
+      let score = Math.round(70 * nHit / hits.length + (wc >= 6 ? 30 : wc * 5) - 8 * iss.length - (c._peek ? 15 : 0));
+      score = Math.max(0, Math.min(100, score)); const ok = score >= 60;
+      if (score >= 90) award("speaker");
+      session.hist.push({ npc: c.turn.npc, me: v });
+      $("#chk").parentElement.remove(); grade(c, ok, v, 20);
+      showFB(ok, `<div class="score">${score}<small>/100</small></div>
+        <div class="checks">${c.turn.keys.map((g, i) => `<span class="${hits[i] ? "on" : ""}">${hits[i] ? "✓" : "✗"} ${esc(g[0])}</span>`).join("")}<span class="${wc >= 6 ? "on" : ""}">${wc >= 6 ? "✓" : "✗"} full sentence</span></div>
+        ${iss.length ? issuesHTML(iss) : ""}
+        <p class="model"><small>A natural way to say it:</small><br><b>${esc(c.turn.model)}</b> <button class="spk" data-say="${esc(c.turn.model)}">🔊</button></p>`, session.i === session.cards.length - 1 ? "Finish scene" : "Next line");
+    };
+  }
+  if (c.type === "write") {
+    const upd = () => { const v = ans.value, h = groupsHit(v, c.w.req); h.forEach((x, i) => $("#rq" + i).classList.toggle("on", x)); const n = words(v).length; $("#wc").textContent = n + "/" + c.w.min + " words"; $("#wc").classList.toggle("on", n >= c.w.min); };
+    ans.oninput = upd;
+    $("#chk").onclick = () => {
+      const v = ans.value.trim(); if (words(v).length < 8) return toast("Write a little more first ✍️");
+      const h = groupsHit(v, c.w.req), n = words(v).length, iss = grammarCheck(v); logHits(iss);
+      let score = Math.round(45 * h.filter(Boolean).length / h.length + (n >= c.w.min ? 25 : 25 * n / c.w.min) + Math.max(0, 30 - 8 * iss.length));
+      const ok = score >= 70 && iss.length <= 2; if (!iss.length) award("writer");
+      $("#chk").remove(); grade(c, ok, v.slice(0, 140), 30);
+      showFB(ok, `<div class="score">${score}<small>/100</small></div><div class="checks">${c.w.req.map((g, i) => `<span class="${h[i] ? "on" : ""}">${h[i] ? "✓" : "✗"} ${esc(g[0])}</span>`).join("")}<span class="${n >= c.w.min ? "on" : ""}">${n >= c.w.min ? "✓" : "✗"} ${n} words</span></div>${issuesHTML(iss)}<details class="model" open><summary>Model answer</summary><pre>${esc(c.w.model)}</pre><button class="btn ghost sm" data-say="${esc(c.w.model)}">🔊 Listen</button></details>`);
+    };
+  }
+}
+function finishSession() {
+  const s = session; if (!s || s.done) return; s.done = true; if (s.timer) clearInterval(s.timer);
+  const acc = s.graded ? s.ok / s.graded : 1, stars = acc >= 0.9 ? 3 : acc >= 0.7 ? 2 : 1;
+  let bonus = s.speed ? 0 : 15; if (stars === 3 && !s.speed) bonus += 10;
+  s.xp += bonus; s.stars = stars; addXP(s.xp);
+  if (s.key) { S.done[s.key] = Math.max(S.done[s.key] || 0, stars); award("first"); const uid = s.key.split(":")[0]; if (ACTS.every(a => S.done[uid + ":" + a.k])) award("scene"); }
+  if (s.speed) { if (s.ok > (S.best.speed || 0)) { S.best.speed = s.ok; s.newBest = true; } if (s.ok >= 15) award("speed"); }
+  save(); if (stars >= 2 || s.newBest) confetti(); renderSummary();
+}
+function renderSummary() {
+  const s = session, acc = s.graded ? Math.round(100 * s.ok / s.graded) : 100;
+  const line = s.speed ? (s.newBest ? "New personal best! ⚡" : "Jules would approve of that pace.") : acc >= 90 ? "That's a wrap! Flawless take. 🎬" : acc >= 70 ? "Great take. A couple of retakes saved for review." : "Every pro needs a few takes. Your mistakes are saved for review.";
+  app.innerHTML = `<div class="sess sum"><div class="clap">🎬</div><h1>${s.speed ? s.ok + " correct" : "★".repeat(s.stars) + "☆".repeat(3 - s.stars)}</h1><p class="lead">${line}</p>
+    <div class="kpis card"><div><b>+${s.xp}</b><small>XP</small></div><div><b>${acc}%</b><small>accuracy</small></div><div><b>${s.graded - s.ok}</b><small>to review</small></div></div>
+    ${s.graded - s.ok ? `<button class="btn coralbtn wide" id="revNow">Review my mistakes now</button>` : ""}
+    <button class="btn primary wide" id="doneBtn">Continue</button></div>`;
+  $("#doneBtn").onclick = quitSession;
+  const r = $("#revNow"); if (r) r.onclick = () => { session = null; startReview(); };
+}
+
+/* ---------- boot ---------- */
+render();
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+window.__IE = { grammarCheck, CARDS, S: () => S };
+})();
+
+</script>
+</body>
+</html>
