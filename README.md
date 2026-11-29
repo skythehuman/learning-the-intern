@@ -10,8 +10,8 @@ A personal business-English trainer for your phone, based on scenes from *The In
 - **Mistake review**: every wrong answer goes to a spaced-repetition notebook (now → 1 day → 3 days → 7 days), plus a weekly mistake report
 - **Fun stuff**: XP, a level ladder (Intern → Founder), streaks, badges, combos, confetti, and a 60-second "Jules Standard Time" speed round
 
-## Put it on GitHub Pages (free)
-1. Create a new repository on GitHub, e.g. `intern-english`.
+## Put it on GitHub Pages
+1. Create a new repository on GitHub.
 2. Upload these 5 files to the repo root: `index.html`, `manifest.webmanifest`, `icon.svg`, `sw.js`, `README.md`.
 3. Go to **Settings → Pages**. Under **Source**, choose **Deploy from a branch**, then branch **main** and folder **/(root)**. Click **Save**.
 4. After about a minute, your app is live at `https://<your-username>.github.io/intern-english/`.
